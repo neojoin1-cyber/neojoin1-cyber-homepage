@@ -8,6 +8,48 @@
   <link rel="icon" href="brand/logo/favicon.svg" type="image/svg+xml">
   <style>@import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Jua&display=swap');</style>
   <link rel="stylesheet" href="assets/site.css?v=20260822-brand-continuity">
+
+  <style>
+    .studio-feature{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);min-height:480px;overflow:hidden;border-radius:30px;background:#172447;color:#fff;box-shadow:0 25px 55px rgba(31,40,76,.18)}
+    .studio-feature-copy{padding:clamp(30px,4.5vw,64px);align-self:center}
+    .studio-status{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(170,237,211,.13);border:1px solid rgba(174,239,211,.38);color:#d1f9e6;font-weight:800;font-size:13px;line-height:1.4}
+    .studio-status::before{content:"";width:8px;height:8px;background:#a6e9bd;border-radius:50%}
+    .studio-feature h2{margin:19px 0 10px;font:700 clamp(47px,5.5vw,80px)/1.1 "Jua",sans-serif;letter-spacing:-.035em;color:#fff}
+    .studio-feature-lead{margin:0 0 15px;color:#f0dbff;font-size:clamp(20px,2.2vw,30px);font-weight:800;line-height:1.4;word-break:keep-all}
+    .studio-feature-desc{max-width:590px;margin:0;color:#e0e8f7;font-size:clamp(15px,1.45vw,18px);line-height:1.8;word-break:keep-all}
+    .studio-points{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 25px}
+    .studio-points span{padding:8px 11px;border:1px solid rgba(255,255,255,.28);border-radius:999px;color:#f9f5ff;font-size:12px;font-weight:700}
+    .studio-actions{display:flex;flex-wrap:wrap;gap:10px}
+    .studio-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:11px 18px;border-radius:13px;text-decoration:none;font-size:15px;font-weight:800;transition:transform .2s,background .2s}
+    .studio-actions a:hover{transform:translateY(-2px)}
+    .studio-actions a:focus-visible,.studio-dev-card:focus-visible,.studio-service:focus-visible{outline:3px solid #ffa74c;outline-offset:3px}
+    .studio-actions .install{background:#b9f0cb;color:#133648}
+    .studio-actions .more{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.08);color:#fff}
+    .studio-feature-visual{display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.5vw,20px);padding:clamp(24px,3vw,42px);background:radial-gradient(circle at 55% 30%,#725bd0 0,#493685 45%,#26375b 100%)}
+    .studio-feature-visual img{display:block;width:min(47%,235px);height:auto;border-radius:17px;border:2px solid rgba(255,255,255,.88);box-shadow:0 20px 40px rgba(0,0,0,.32)}
+    .studio-feature-visual img:nth-child(2){transform:translateY(22px)}
+    .studio-feature-note{margin:12px 3px 0;color:#597069;font-size:13px;line-height:1.6}
+    .studio-section-heading{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:clamp(48px,7vw,80px) 0 20px}
+    .studio-section-heading h2{margin:0;color:var(--navy);font:700 clamp(30px,3vw,42px)/1.25 "Gowun Batang",serif}
+    .studio-section-heading p{max-width:520px;margin:0;color:#556965;font-size:14px;line-height:1.7}
+    .studio-dev-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .studio-dev-card{display:grid;grid-template-columns:minmax(145px,39%) minmax(0,1fr);min-width:0;min-height:230px;overflow:hidden;border:1px solid #d9ddd9;border-radius:21px;background:#fffdf9;text-decoration:none;color:var(--navy);box-shadow:0 9px 25px rgba(23,47,67,.06);transition:transform .2s,box-shadow .2s}
+    .studio-dev-card:hover{transform:translateY(-3px);box-shadow:0 16px 30px rgba(23,47,67,.13)}
+    .studio-dev-card img{width:100%;height:100%;min-height:230px;object-fit:cover}
+    .studio-dev-copy{display:flex;flex-direction:column;align-items:start;justify-content:center;padding:clamp(17px,2vw,26px);min-width:0}
+    .studio-dev-state{padding:6px 10px;border-radius:999px;background:#f1e9dd;color:#825333;font-size:11px;font-weight:800}
+    .studio-dev-copy strong{margin:12px 0 8px;font-size:clamp(20px,2vw,26px);line-height:1.3;word-break:keep-all}
+    .studio-dev-copy span:not(.studio-dev-state){color:#586b65;font-size:13px;line-height:1.65;word-break:keep-all}
+    .studio-dev-copy b{margin-top:15px;color:#166457;font-size:12px}
+    .studio-service{display:grid;grid-template-columns:160px 1fr auto;align-items:center;gap:20px;margin-top:24px;padding:13px 22px 13px 13px;border:1px solid #d9ddd9;border-radius:21px;background:#f9fbf7;text-decoration:none;color:var(--navy)}
+    .studio-service img{width:160px;height:108px;object-fit:cover;border-radius:12px}
+    .studio-service strong{display:block;margin-bottom:4px;font-size:19px}
+    .studio-service span{font-size:13px;color:#5c6b64;line-height:1.6}
+    .studio-service b{color:#156554;font-size:12px;white-space:nowrap}
+    @media(max-width:1000px){.studio-feature{grid-template-columns:1fr 1fr}.studio-dev-card{grid-template-columns:1fr}.studio-dev-card img{height:170px;min-height:0}.studio-section-heading{display:block}.studio-section-heading p{margin-top:8px}}
+    @media(max-width:760px){.studio-feature{grid-template-columns:1fr}.studio-feature-copy{padding:29px 24px 30px}.studio-feature-visual{order:-1;max-height:350px;overflow:hidden}.studio-feature-visual img{width:min(38%,160px)}.studio-feature-visual img:nth-child(2){transform:translateY(18px)}.studio-dev-grid{grid-template-columns:1fr}.studio-dev-card{grid-template-columns:40% 1fr;min-height:180px}.studio-dev-card img{height:100%;min-height:180px}.studio-service{grid-template-columns:94px 1fr;gap:12px;padding:10px}.studio-service img{width:94px;height:90px}.studio-service b{grid-column:2}}
+    @media(max-width:440px){.studio-feature{border-radius:22px}.studio-feature-visual{max-height:260px;padding:14px}.studio-feature-visual img{width:42%;border-radius:10px}.studio-feature-copy{padding:23px 19px 26px}.studio-feature h2{font-size:48px}.studio-feature-lead{font-size:20px}.studio-actions a{width:100%}.studio-section-heading{margin-top:45px}.studio-dev-card{grid-template-columns:1fr}.studio-dev-card img{height:160px;min-height:0}.studio-dev-copy{padding:17px}.studio-service{grid-template-columns:1fr}.studio-service img{width:100%;height:145px}.studio-service b{grid-column:1}}
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">본문 바로가기</a>
@@ -15,14 +57,26 @@
   <main id="main">
     <section class="branch-showcase" id="app-portfolio" aria-labelledby="apps-title"><div class="wrap">
       <div class="branch-heading"><div class="branch-heading-main"><div class="eyebrow">Problems First · Technology With Purpose</div><h1 id="apps-title"><span class="branch-accent">디지털 프로젝트</span> <span class="branch-accent green">스튜디오</span></h1></div><div><p class="branch-heading-side">기술을 먼저 자랑하지 않습니다.<br>사람에게 필요한 결과부터 설계합니다.</p><div class="actions"><a class="btn primary" href="boards.html?v=20260802-navfix1#write">제작 협업</a></div></div></div>
-      <div class="branch-card-grid cols-3 balanced" aria-label="디지털 프로젝트 스튜디오 프로젝트">
-        <a class="branch-card project-detail-card" href="ad-creative-factory.html" aria-label="광고홍보물공장 소개 보기"><img src="assets/branch-apps-ad-creative-factory.webp" width="960" height="720" alt="광고 시안 선택, 디자인 직접 편집, 고객 링크 검토 화면을 함께 보여주는 광고홍보물공장" loading="lazy" decoding="async"><span class="branch-card-copy"><small>출시 준비 · 광고 제작</small><strong>광고홍보물공장</strong><em class="app-card-lead">시안부터 고객 승인·인쇄 원본까지</em><span class="app-card-detail">현수막·포스터·전단·매장 광고를 실제 규격으로 주문하고, 준비된 시안을 직접 편집해 고객과 링크로 의견·승인을 주고받은 뒤 인쇄용 PDF로 완성하는 광고업자 전용 제작 작업실입니다. 문구·글꼴·배치 수정은 이미지 생성 없이 진행하고, 새 사진·일러스트가 필요할 때만 비용을 먼저 확인합니다.</span><span class="app-card-tags" aria-label="주요 기능"><i>규격별 시안</i><i>무과금 편집</i><i>고객 링크 검토</i><i>위치별 의견</i><i>승인본 잠금</i><i>인쇄 품질검사</i><i>실제 규격 PDF</i></span><b>광고홍보물공장 살펴보기 →</b></span></a>
-        <a class="branch-card project-detail-card release-project-card" href="bubble-nova-star.html" aria-label="Google Play 정식 출시 게임 버블 노바 스타 소개와 실행"><img src="assets/branch-apps-bubble-v2.webp" width="960" height="720" alt="별자리 타일 맞추기 게임판과 에피소드 진행 화면을 보여주는 버블 노바 스타"><span class="branch-card-copy"><small class="store-status"><span class="google-play-mark" aria-hidden="true"></span>Google Play 정식 출시 · 게임 앱</small><strong>버블 노바 스타</strong><em class="app-card-lead">별자리를 복원하는 타일 매치 게임</em><span class="app-card-detail"><b class="inline-release">Google Play에 정식 출시된 게임 앱입니다.</b> 색상과 문양을 함께 읽는 타일 매치, 스테이지 목표와 연쇄 플레이를 통해 짧은 시간에도 분명한 성취와 휴식을 제공합니다.</span><span class="app-card-tags" aria-label="주요 기능"><i>Google Play 출시</i><i>타일 매치</i><i>색·문양 구분</i><i>별자리 여정</i><i>웹 게임 실행</i></span><b>정식 출시 게임 소개·실행 →</b></span></a>
-        <a class="branch-card project-detail-card" href="profile.html" aria-label="Fast Profile 소개와 체험 열기"><img src="assets/branch-apps-fast-profile.webp" width="960" height="720" alt="일상 셀피 한 장이 전문 증명사진과 상반신 프로필로 정돈되는 Fast Profile 서비스" loading="lazy" decoding="async"><span class="branch-card-copy"><small class="store-status"><span class="google-play-mark" aria-hidden="true"></span>Google Play 등록 절차 진행 중 · 비공개 테스트</small><strong>Fast Profile</strong><em class="app-card-lead">생활 사진 한 장을 단정한 프로필로</em><span class="app-card-detail">평범한 일상 사진에서 인물을 중심으로 정돈해 증명사진과 상반신 프로필 제작 과정을 보여주는 웹 서비스입니다. 복잡한 촬영 준비 없이 필요한 용도와 구도를 빠르게 살펴볼 수 있습니다.</span><span class="app-card-tags" aria-label="주요 기능"><i>사진 한 장</i><i>증명사진</i><i>상반신 프로필</i><i>용도별 구도</i><i>웹 미리보기</i><i>비공개 테스트</i></span><b>Fast Profile 소개·체험 →</b></span></a>
-        <a class="branch-card project-detail-card" href="miovera.html" aria-label="미오베라 소개와 웹 체험 열기"><img src="assets/branch-apps-miovera-v2.webp" width="960" height="720" alt="동화 제작과 읽기, 가족 보관함 화면을 함께 보여주는 미오베라 모험동화 앱"><span class="branch-card-copy"><small class="store-status"><span class="google-play-mark" aria-hidden="true"></span>Google Play 등록 절차 진행 중 · 비공개 테스트</small><strong>미오베라 모험동화</strong><em class="app-card-lead">우리 아이가 주인공인 성장 동화</em><span class="app-card-detail">아이의 사진과 가족의 이야기를 장면별 모험동화로 구성해 읽고 간직하는 서비스입니다. 홈페이지에서는 대표 장면을 체험하고, 실제 사진 등록과 제작은 보호자 동의가 적용되는 앱에서 안전하게 이어집니다.</span><span class="app-card-tags" aria-label="주요 기능"><i>아이 맞춤 동화</i><i>장면별 낭독</i><i>가족 보관함</i><i>보호자 동의</i><i>소장용 콘텐츠</i><i>비공개 테스트</i></span><b>미오베라 소개·체험 →</b></span></a>
-        <a class="branch-card project-detail-card" href="wheretoday.html" aria-label="오늘어디가 소개와 1분 체험 열기"><img src="assets/branch-apps-travel-v2.webp" width="960" height="720" alt="장소 탐색과 여행 계획 화면, 가족 현장학습 장면을 함께 보여주는 오늘어디가 앱"><span class="branch-card-copy"><small class="store-status"><span class="google-play-mark" aria-hidden="true"></span>Google Play 등록 절차 진행 중 · 비공개 테스트</small><strong>오늘어디가</strong><em class="app-card-lead">여행의 하루를 아이의 배움으로</em><span class="app-card-detail">경주·전주·제주의 여행지를 아이의 나이와 관심에 맞는 체험학습으로 바꿉니다. 장소 탐색부터 현장 미션, 체험 보고서와 복습까지 가족 여행의 전 과정을 하나의 학습 흐름으로 연결합니다.</span><span class="app-card-tags" aria-label="주요 기능"><i>맞춤 장소 탐색</i><i>현장 미션</i><i>체험 보고서</i><i>여행 복습</i><i>가족 체험학습</i><i>비공개 테스트</i></span><b>오늘어디가 소개·체험 →</b></span></a>
-        <a class="branch-card project-detail-card" href="web-production.html" aria-label="기관 홈페이지 제작 운영 방식과 사례 보기"><img src="assets/branch-apps-web.webp" width="960" height="720" alt="기관 홈페이지를 기획 제작 검증 운영하는 작업 장면" loading="lazy" decoding="async"><span class="branch-card-copy"><small>운영 지원 · 기관 웹</small><strong>홈페이지 제작 · 운영</strong><em class="app-card-lead">찾기 쉽고, 관리하기 좋은 기관 웹</em><span class="app-card-detail">기관의 사업과 자료를 방문자가 빠르게 찾도록 정보구조를 설계하고 스마트폰·태블릿·PC에 맞는 화면으로 제작합니다. 공개 이후에도 콘텐츠 갱신, 링크 점검과 운영 개선을 함께 지원합니다.</span><span class="app-card-tags" aria-label="주요 기능"><i>정보구조 설계</i><i>반응형 화면</i><i>콘텐츠 이전</i><i>접근성 점검</i><i>운영 유지관리</i></span><b>제작 방식·운영 사례 →</b></span></a>
+      <section class="studio-feature" aria-labelledby="stella-title">
+        <div class="studio-feature-copy">
+          <span class="studio-status">한국 · 미국 · 일본, Google Play 정식 제공</span>
+          <h2 id="stella-title">스텔라 매치</h2>
+          <p class="studio-feature-lead">세 장을 맞추며 떠나는 세계여행 퍼즐</p>
+          <p class="studio-feature-desc">같은 그림 카드를 세 장씩 모아 스테이지를 풀고, 해치·도깨비와 함께 한국에서 세계 곳곳으로 여행합니다. 나라별 보물 카드와 풍경, 여행 앨범, 매일의 미션까지 한 편의 여정처럼 이어집니다.</p>
+          <div class="studio-points" aria-label="스텔라 매치 특징"><span>같은 그림 3장 맞추기</span><span>10개 나라와 바다·은하수</span><span>880개 넘는 스테이지</span></div>
+          <div class="studio-actions"><a class="install" href="https://play.google.com/store/apps/details?id=com.bubblenova.star" target="_blank" rel="noopener noreferrer">Google Play에서 설치 ↗</a><a class="more" href="bubble-nova-star.html">게임 자세히 보기 →</a></div>
+        </div>
+        <div class="studio-feature-visual" aria-label="Google Play에 게시된 스텔라 매치 여행 화면과 실제 퍼즐 화면"><img src="assets/stella-match-journey.webp" width="650" height="1156" alt="스텔라 매치 한국 여행 스테이지 선택 화면" decoding="async"><img src="assets/stella-match-gameplay.webp" width="650" height="1156" alt="스텔라 매치에서 같은 그림 카드 세 장을 모으는 퍼즐 화면" decoding="async"></div>
+      </section>
+      <p class="studio-feature-note">Android용 Google Play 제공작입니다. 설치 가능 여부와 앱 내 광고·구매 정보는 Google Play에서 확인할 수 있습니다.</p>
+      <div class="studio-section-heading"><h2 id="developing-title">개발 중인 프로젝트</h2><p>아래 작품은 스텔라 매치와 달리 정식 출시작으로 소개하지 않습니다. 공개된 소개·체험 화면은 개발 과정을 보여주는 자료입니다.</p></div>
+      <div class="studio-dev-grid" aria-labelledby="developing-title">
+        <a class="studio-dev-card" href="ad-creative-factory.html" aria-label="개발 중인 광고홍보물공장 소개 보기"><img src="assets/branch-apps-ad-creative-factory.webp" width="960" height="720" alt="광고홍보물공장의 디자인 편집 화면" loading="lazy" decoding="async"><span class="studio-dev-copy"><span class="studio-dev-state">개발 중 · 제작 작업실</span><strong>광고홍보물공장</strong><span>현수막·포스터 등의 시안 편집부터 고객 검토, 인쇄용 원본까지 연결하는 작업실을 만들고 있습니다.</span><b>개발 화면 살펴보기 →</b></span></a>
+        <a class="studio-dev-card" href="profile.html" aria-label="개발 중인 Fast Profile 소개 보기"><img src="assets/branch-apps-fast-profile.webp" width="960" height="720" alt="일상 사진을 프로필로 정돈하는 시안 화면" loading="lazy" decoding="async"><span class="studio-dev-copy"><span class="studio-dev-state">개발 중 · 비공개 시험</span><strong>Fast Profile</strong><span>생활 사진 한 장을 필요한 용도와 구도에 맞춘 프로필로 정돈하는 서비스를 다듬고 있습니다.</span><b>소개·체험 보기 →</b></span></a>
+        <a class="studio-dev-card" href="miovera.html" aria-label="개발 중인 미오베라 모험동화 소개 보기"><img src="assets/branch-apps-miovera-v2.webp" width="960" height="720" alt="아이의 동화를 만들고 읽는 미오베라 시안 화면" loading="lazy" decoding="async"><span class="studio-dev-copy"><span class="studio-dev-state">개발 중 · 비공개 시험</span><strong>미오베라 모험동화</strong><span>아이의 사진과 가족의 이야기를 장면별 모험동화로 엮어 읽고 간직하는 방식을 준비하고 있습니다.</span><b>소개·체험 보기 →</b></span></a>
+        <a class="studio-dev-card" href="wheretoday.html" aria-label="개발 중인 오늘어디가 소개 보기"><img src="assets/branch-apps-travel-v2.webp" width="960" height="720" alt="가족 여행지를 체험학습과 연결하는 오늘어디가 시안 화면" loading="lazy" decoding="async"><span class="studio-dev-copy"><span class="studio-dev-state">개발 중 · 비공개 시험</span><strong>오늘어디가</strong><span>가족 여행의 장소 탐색과 현장 미션, 체험 보고서를 하나의 학습 흐름으로 연결하고 있습니다.</span><b>소개·체험 보기 →</b></span></a>
       </div>
+      <a class="studio-service" href="web-production.html" aria-label="기관 홈페이지 제작과 운영 지원 방식 보기"><img src="assets/branch-apps-web.webp" width="960" height="720" alt="기관 홈페이지 제작과 운영 화면" loading="lazy" decoding="async"><span><strong>홈페이지 제작 · 운영</strong><span>별도의 제작·운영 지원 서비스입니다. 개발 중인 앱·게임과 구분해 소개합니다.</span></span><b>제작 방식 보기 →</b></a>
       <div class="atlas-support" aria-label="서비스 제작 과정"><div><b>문제</b><span>현장과 생활의 불편을 먼저 확인</span></div><div><b>설계</b><span>가장 적은 단계로 필요한 경험 구성</span></div><div><b>검증</b><span>기기·언어·사용 흐름을 실제 점검</span></div><div><b>운영</b><span>출시 이후 기록을 바탕으로 개선</span></div></div>
     </div></section>
     <section class="slim-cta"><div class="wrap"><div><h2>작은 아이디어도 서비스가 됩니다.</h2><p>교육·콘텐츠·기관 운영 협업</p></div><a class="btn" href="boards.html?v=20260802-navfix1#write">프로젝트 제안</a></div></section>
