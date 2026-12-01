@@ -6,7 +6,7 @@
   const CARD_URL = CONFIG.cardUrl || "https://gyo6.kr/card/kim-younghee/";
   const OWNER_STORAGE_KEY = CONFIG.ownerStorageKey || "gyo6.business-card.owner.kim-younghee";
   const CONTACT_MEDIA = CONFIG.contactMedia || {
-    photo: "../../assets/card/kim-younghee-profile-user-provided.jpg",
+    photo: "../../assets/card/kim-younghee-profile-user-provided.jpg?v=20261201-photo1",
     logo: "https://gyo6.kr/brand/logo/png/app-icon-512.png"
   };
   const PROFILE = CONFIG.profile || {
