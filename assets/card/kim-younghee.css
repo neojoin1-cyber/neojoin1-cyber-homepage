@@ -1,0 +1,7 @@
+/* 김영희 대표 제공 프로필 이미지. 다른 명함의 사진 배치는 유지한다. */
+body[data-card-slug="kim-younghee"] .profile-photo { aspect-ratio: 6 / 7; background: #3349b4; }
+body[data-card-slug="kim-younghee"] .profile-photo img { transform: none; transform-origin: center; object-fit: contain; object-position: center; background: #3349b4; }
+body[data-card-slug="kim-younghee"] .contact-list dd span { color: #f7f4ec; font-size: 13px; }
+@media (max-width: 520px) {
+  body[data-card-slug="kim-younghee"] .contact-list dd span { font-size: 12px; }
+}
