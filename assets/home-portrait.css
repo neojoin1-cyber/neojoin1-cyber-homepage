@@ -1,0 +1,7 @@
+/* 메인 대표 인사말 사진 복구. 다른 페이지 및 공통 메뉴에는 적용하지 않는다. */
+.hp-story-portrait{width:min(190px,100%);margin:0;justify-self:center}
+.hp-story-portrait img{display:block;width:100%;height:auto;aspect-ratio:928/1120;object-fit:cover;border:1px solid #c6d9c7;border-radius:16px;background:#edf3e9;box-shadow:0 12px 28px rgba(40,74,58,.12)}
+.hp-story-portrait figcaption{margin-top:7px;color:#51675d;font-size:12px;text-align:center}
+@media(max-width:760px){.hp-story-grid{grid-template-columns:150px minmax(0,1fr)}.hp-story-portrait{width:150px}}
+@media(max-width:500px){.hp-story-grid{grid-template-columns:minmax(0,1fr) 110px;grid-template-areas:'overline portrait' 'title portrait' 'body body' 'link link';column-gap:14px;row-gap:8px;align-items:start}.hp-story-copy{display:contents}.hp-story-portrait{grid-area:portrait;width:110px;justify-self:end}.hp-story-grid .hp-overline{grid-area:overline;margin:0;align-self:end}.hp-story-grid h2{grid-area:title;margin:0;font-size:clamp(25px,7.2vw,31px);line-height:1.3}.hp-story-grid p:not(.hp-overline){grid-area:body;max-width:none;margin:3px 0 0}.hp-story-grid .hp-text-link{grid-area:link;justify-self:start}}
+@media(max-width:360px){.hp-story-grid{grid-template-columns:minmax(0,1fr) 100px;column-gap:11px}.hp-story-portrait{width:100px}}
