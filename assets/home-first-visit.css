@@ -1,0 +1,9 @@
+/* 첫 방문자가 회사·대표·서비스를 바로 이해하도록 첫 화면만 간결하게 조정 */
+.hp-hero h1{max-width:780px;font-size:clamp(43px,4.2vw,58px);line-height:1.16;letter-spacing:-.025em}
+.hp-hero .hp-lead{max-width:635px;line-height:1.72}
+.hp-hero .hp-lead strong{color:#225e4c;font-weight:700}
+.hp-hero .hp-paper strong{font-size:clamp(26px,2.5vw,34px)}
+.hp-hero .hp-paper-line{font-size:15px}
+.hp-story .hp-story-promise{margin:13px 0 0;color:#217d68;font-weight:700}
+@media(max-width:760px){.hp-hero .hp-hero-grid{padding-block:45px 45px}.hp-hero h1{font-size:clamp(37px,6vw,48px)}}
+@media(max-width:500px){.hp-hero .hp-hero-grid{padding-block:35px 24px}.hp-hero h1{margin:15px 0 17px;font-size:clamp(34px,8.4vw,39px);line-height:1.22}.hp-hero .hp-lead{font-size:15px;line-height:1.73}.hp-hero .hp-actions{margin-top:23px}.hp-hero .hp-entry-note{margin-top:11px}.hp-hero .hp-sketch{min-height:340px}.hp-hero .hp-paper{left:5%;top:5%;width:84%;min-height:0;padding:22px 20px;transform:rotate(-3deg)}.hp-hero .hp-paper strong{margin:17px 0 13px;font-size:26px}.hp-hero .hp-paper-line{margin:8px 0;font-size:14px;line-height:1.45}}
