@@ -1,0 +1,9 @@
+/* 회사 소개의 대표 인사말에 승인된 촬영 사진을 복구한다. */
+#greeting .company-greeting-lead{display:grid;grid-template-columns:minmax(0,1fr) clamp(130px,16vw,175px);gap:18px;align-items:start}
+#greeting .company-greeting-intro{min-width:0;display:grid;align-content:start;gap:14px}
+#greeting .company-greeting-portrait{margin:0;width:100%;max-width:175px;justify-self:end}
+#greeting .company-greeting-portrait img{display:block;width:100%;height:auto;aspect-ratio:928/1120;object-fit:cover;border:1px solid #c6d9c7;border-radius:14px;background:#edf3e9;box-shadow:0 12px 28px rgba(40,74,58,.12)}
+#greeting .company-greeting-portrait figcaption{margin-top:7px;color:#51675d;font-size:12px;text-align:center}
+@media(max-width:760px){#greeting .company-greeting-lead{grid-template-columns:minmax(0,1fr) 130px;gap:14px}#greeting .company-greeting-portrait{width:130px}}
+@media(max-width:500px){#greeting .company-greeting-lead{grid-template-columns:minmax(0,1fr) 110px;grid-template-areas:'badge photo' 'title photo' 'body body';column-gap:12px;row-gap:8px;align-items:start}#greeting .company-greeting-intro{display:contents}#greeting .company-greeting-intro .status-chip{grid-area:badge;justify-self:start}#greeting .company-greeting-intro h3{grid-area:title;margin:0;line-height:1.35}#greeting .company-greeting-intro p{grid-area:body;margin:0}#greeting .company-greeting-portrait{grid-area:photo;width:110px;justify-self:end}}
+@media(max-width:360px){#greeting .company-greeting-lead{grid-template-columns:minmax(0,1fr) 96px;gap:8px}#greeting .company-greeting-portrait{width:96px}}
