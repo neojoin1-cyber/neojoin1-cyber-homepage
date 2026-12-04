@@ -5262,3 +5262,9 @@ a.branch-card:focus-visible { outline: 4px solid #bf7b47; outline-offset: 4px; }
   .vr-screen-link *,
   .vr-main a { scroll-behavior: auto; transition: none !important; }
 }
+
+/* 2026-12-04 포털 연결·시각 일관성 보정: 공통 메뉴와 바닥글만 */
+.site-header{border-bottom:1px solid #dce7e3}
+.navlinks a{transition:background-color .18s,color .18s}
+.lean-footer{background:#0b2029}
+@media(max-width:1080px){.site-header .navlinks{flex-wrap:nowrap;justify-content:flex-start;white-space:nowrap;scrollbar-width:thin}.site-header .navlinks a{flex:none}}
