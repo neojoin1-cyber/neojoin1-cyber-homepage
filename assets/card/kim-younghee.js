@@ -63,6 +63,7 @@
       url: `${CARD_URL}?mode=studio&src=studio`
     }
   };
+  const DEFAULT_QR_HINT = "상대방이 휴대전화 카메라로 QR을 비추면 디지털 명함이 열립니다.";
 
   const CARD_SLUG = CONFIG.cardSlug || "kim-younghee";
   const CONTACT_FILENAME = CONFIG.contactFilename || "kim-younghee-gyo6.vcf";
@@ -145,7 +146,7 @@
     document.querySelector("[data-close-qr]")?.addEventListener("click", closeQr);
     document.querySelector("[data-close-install]")?.addEventListener("click", closeInstallDialog);
     document.querySelector("[data-share-card]")?.addEventListener("click", () => shareCard(mode));
-    document.querySelector("[data-share-qr]")?.addEventListener("click", () => shareCard(activeQrMode, QR_VARIANTS[activeQrMode].url));
+    document.querySelector("[data-share-qr]")?.addEventListener("click", () => shareCard(activeQrMode, QR_VARIANTS[activeQrMode].url, QR_VARIANTS[activeQrMode].shareText));
     document.querySelector("[data-copy-qr-url]")?.addEventListener("click", copyQrUrl);
     document.querySelectorAll("[data-qr-mode]").forEach((button) => {
       button.addEventListener("click", () => renderQr(button.dataset.qrMode));
@@ -256,11 +257,11 @@
     return folded.join("\r\n");
   }
 
-  async function shareCard(sharedMode = mode, explicitUrl = "") {
+  async function shareCard(sharedMode = mode, explicitUrl = "", explicitText = "") {
     const shareUrl = explicitUrl || buildOfficialUrl(sharedMode, "share");
     const shareData = {
-      title: SHARE_TITLE,
-      text: MODES[sharedMode]?.shareText || SHARE_TEXT,
+      title: explicitText || SHARE_TITLE,
+      text: explicitText || MODES[sharedMode]?.shareText || SHARE_TEXT,
       url: shareUrl
     };
     try {
@@ -339,12 +340,14 @@
     const image = document.querySelector("[data-qr-image]");
     if (image) {
       image.src = variant.image;
-      image.alt = `${PROFILE.name} ${variant.label} 디지털 명함 QR`;
+      image.alt = variant.hint ? `${variant.label} QR` : `${PROFILE.name} ${variant.label} 디지털 명함 QR`;
     }
     const label = document.querySelector("[data-qr-label]");
     const description = document.querySelector("[data-qr-description]");
     if (label) label.textContent = variant.label;
     if (description) description.textContent = variant.description;
+    const hint = document.querySelector(".qr-dialog__hint");
+    if (hint && qrDialog?.contains(hint)) hint.textContent = variant.hint || DEFAULT_QR_HINT;
     document.querySelectorAll("[data-qr-mode]").forEach((button) => {
       const selected = button.dataset.qrMode === nextMode;
       button.classList.toggle("is-active", selected);

@@ -1,7 +1,292 @@
-/* 김영희 대표 제공 프로필 이미지. 다른 명함의 사진 배치는 유지한다. */
-body[data-card-slug="kim-younghee"] .profile-photo { aspect-ratio: 6 / 7; background: #3349b4; }
-body[data-card-slug="kim-younghee"] .profile-photo img { transform: none; transform-origin: center; object-fit: contain; object-position: center; background: #3349b4; }
-body[data-card-slug="kim-younghee"] .contact-list dd span { color: #f7f4ec; font-size: 13px; }
-@media (max-width: 520px) {
-  body[data-card-slug="kim-younghee"] .contact-list dd span { font-size: 12px; }
+/* 김영희 대표 디지털 명함 - 2026-12-10 산뜻한 판(새 gyo6.kr 색감: 세이지·민트·레몬). 다른 명함은 공용 card.css 그대로. */
+body[data-card-slug="kim-younghee"] {
+  --k-ink: #16231f;
+  --k-sage: #1f6b5a;
+  --k-sage-2: #2f8a73;
+  --k-mint: #e3f4ec;
+  --k-mint-2: #c9ead9;
+  --k-lemon: #f3f08a;
+  --k-lemon-2: #fff8c7;
+  --k-sky: #e4f0fb;
+  --k-paper: #fbfaf3;
+  --k-muted: #5d6b66;
+  --k-line: #dfe8e1;
+  background:
+    radial-gradient(circle at 12% 0%, #e8f6ee 0, transparent 42%),
+    radial-gradient(circle at 100% 18%, #eef6fd 0, transparent 38%),
+    var(--k-paper);
+  color: var(--k-ink);
+  font-family: "IBM Plex Sans KR", "Noto Sans KR", system-ui, sans-serif;
+}
+
+/* 카드 바탕 */
+body[data-card-slug="kim-younghee"] .profile-card {
+  background: #fff;
+  border: 1px solid var(--k-line);
+  box-shadow: 0 18px 46px rgba(31, 107, 90, 0.12);
+  color: var(--k-ink);
+  overflow: hidden;
+}
+body[data-card-slug="kim-younghee"] .profile-hero {
+  position: relative;
+  padding: 18px 20px 22px;
+  background:
+    radial-gradient(circle at 88% 22%, rgba(243, 240, 138, 0.55) 0 46px, transparent 47px),
+    radial-gradient(circle at 6% 92%, rgba(201, 234, 217, 0.9) 0 70px, transparent 71px),
+    linear-gradient(160deg, #effaf4 0%, #f6fbf7 55%, #eef5fc 100%);
+  color: var(--k-ink);
+  border-radius: 0;
+}
+body[data-card-slug="kim-younghee"] .profile-hero::before,
+body[data-card-slug="kim-younghee"] .profile-hero::after { display: none; }
+
+body[data-card-slug="kim-younghee"] .brand-lockup__copy strong { color: var(--k-ink); }
+body[data-card-slug="kim-younghee"] .brand-lockup__copy small { color: var(--k-sage); font-size: 10px; letter-spacing: 0.08em; }
+body[data-card-slug="kim-younghee"] .brand-lockup .brand-lockup__badge {
+  background: #fff;
+  border: 1px solid var(--k-line);
+  box-shadow: 0 4px 12px rgba(31, 107, 90, 0.12);
+}
+body[data-card-slug="kim-younghee"] .official-mark {
+  background: var(--k-lemon);
+  color: #3d3a12;
+  border: 0;
+  border-radius: 999px;
+  font-family: "Jua", "IBM Plex Sans KR", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0;
+  padding: 5px 11px;
+  transform: rotate(-3deg);
+}
+
+/* 사진 + 이름 한 줄 */
+body[data-card-slug="kim-younghee"] .kim-id {
+  display: grid;
+  grid-template-columns: 118px minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+  margin-top: 22px;
+}
+body[data-card-slug="kim-younghee"] .kim-avatar {
+  position: relative;
+  margin: 0;
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  padding: 5px;
+  background: conic-gradient(from 210deg, #2f8a73, #9ed8bd, #f3f08a, #9cc8ee, #2f8a73);
+  box-shadow: 0 10px 24px rgba(31, 107, 90, 0.18);
+}
+body[data-card-slug="kim-younghee"] .kim-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  object-fit: cover;
+  object-position: 50% 18%;
+  background: #3349b4;
+}
+body[data-card-slug="kim-younghee"] .kim-avatar__badge {
+  position: absolute;
+  right: -8px;
+  bottom: 2px;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--k-lemon);
+  color: #3d3a12;
+  border: 3px solid #fff;
+  font-family: "Jua", "IBM Plex Sans KR", sans-serif;
+  font-size: 12px;
+  line-height: 1.05;
+  text-align: center;
+  transform: rotate(8deg);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+body[data-card-slug="kim-younghee"] .kim-id__copy { min-width: 0; }
+body[data-card-slug="kim-younghee"] .kim-hello {
+  display: inline-block;
+  margin: 0 0 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--k-mint-2);
+  color: var(--k-sage);
+  font-family: "Jua", "IBM Plex Sans KR", sans-serif;
+  font-size: 13px;
+}
+body[data-card-slug="kim-younghee"] #profile-name {
+  margin: 2px 0 0;
+  color: var(--k-ink);
+  font-family: "IBM Plex Sans KR", "Noto Sans KR", sans-serif;
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+}
+body[data-card-slug="kim-younghee"] .kim-role {
+  margin: 6px 0 0;
+  color: var(--k-sage);
+  font-size: 15px;
+  font-weight: 700;
+}
+body[data-card-slug="kim-younghee"] .kim-mission {
+  margin: 18px 0 0;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid var(--k-line);
+  color: var(--k-ink);
+  font-family: "IBM Plex Sans KR", "Noto Sans KR", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.55;
+}
+body[data-card-slug="kim-younghee"] .kim-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+body[data-card-slug="kim-younghee"] .kim-tags li {
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-family: "Jua", "IBM Plex Sans KR", sans-serif;
+  font-size: 13px;
+}
+body[data-card-slug="kim-younghee"] .kim-tags li:nth-child(1) { background: var(--k-mint-2); color: #134b3e; }
+body[data-card-slug="kim-younghee"] .kim-tags li:nth-child(2) { background: var(--k-sky); color: #1f4d7a; }
+body[data-card-slug="kim-younghee"] .kim-tags li:nth-child(3) { background: var(--k-lemon-2); color: #5a5310; }
+
+/* 연락 영역 */
+body[data-card-slug="kim-younghee"] .profile-connect {
+  background: #fff;
+  padding: 20px;
+}
+body[data-card-slug="kim-younghee"] .connect-heading p { color: var(--k-sage); }
+body[data-card-slug="kim-younghee"] .connect-heading h2 {
+  color: var(--k-ink);
+  font-family: "IBM Plex Sans KR", "Noto Sans KR", sans-serif;
+  font-weight: 700;
+}
+body[data-card-slug="kim-younghee"] .action {
+  background: #fff;
+  border: 1px solid var(--k-line);
+  border-radius: 16px;
+  color: var(--k-ink);
+  box-shadow: 0 4px 12px rgba(31, 107, 90, 0.06);
+}
+body[data-card-slug="kim-younghee"] .action__mark {
+  background: var(--k-mint);
+  color: var(--k-sage);
+  border: 0;
+  font-weight: 800;
+}
+body[data-card-slug="kim-younghee"] .action--primary,
+body[data-card-slug="kim-younghee"] .action--qr {
+  background: var(--k-sage);
+  border-color: var(--k-sage);
+  color: #fff;
+}
+body[data-card-slug="kim-younghee"] .action--primary .action__mark { background: var(--k-lemon); color: #3d3a12; }
+body[data-card-slug="kim-younghee"] .action--install { background: var(--k-lemon-2); }
+body[data-card-slug="kim-younghee"] .contact-list {
+  background: var(--k-mint);
+  border: 1px solid var(--k-mint-2);
+  color: var(--k-ink);
+}
+body[data-card-slug="kim-younghee"] .contact-list dt { color: var(--k-sage); }
+body[data-card-slug="kim-younghee"] .contact-list a,
+body[data-card-slug="kim-younghee"] .contact-list dd span { color: var(--k-ink); font-size: 13px; }
+
+/* 운영 중인 일 */
+body[data-card-slug="kim-younghee"] .section-heading p { color: var(--k-sage); }
+body[data-card-slug="kim-younghee"] .section-heading h2 {
+  color: var(--k-ink);
+  font-family: "IBM Plex Sans KR", "Noto Sans KR", sans-serif;
+  font-weight: 700;
+  font-size: clamp(22px, 6vw, 30px);
+}
+body[data-card-slug="kim-younghee"] .kim-work {
+  display: grid;
+  gap: 0;
+  border-radius: 20px;
+  background: #fff;
+  border: 1px solid var(--k-line);
+  box-shadow: 0 8px 22px rgba(31, 107, 90, 0.07);
+  overflow: hidden;
+}
+body[data-card-slug="kim-younghee"] .kim-work .work-item {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+body[data-card-slug="kim-younghee"] .work-item__number {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--k-mint);
+  color: var(--k-sage);
+  font-family: "Jua", "IBM Plex Sans KR", sans-serif;
+}
+body[data-card-slug="kim-younghee"] .kim-work:nth-child(2) .work-item__number { background: var(--k-sky); color: #1f4d7a; }
+body[data-card-slug="kim-younghee"] .kim-work:nth-child(3) .work-item__number { background: var(--k-lemon-2); color: #5a5310; }
+body[data-card-slug="kim-younghee"] .work-item strong { color: var(--k-ink); }
+body[data-card-slug="kim-younghee"] .work-item small { color: var(--k-muted); }
+body[data-card-slug="kim-younghee"] .work-item__arrow { color: var(--k-sage); }
+body[data-card-slug="kim-younghee"] .kim-work__go {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 0 14px 14px;
+  min-height: 46px;
+  border-radius: 14px;
+  background: var(--k-mint);
+  color: var(--k-sage);
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+}
+body[data-card-slug="kim-younghee"] .kim-work__go small { font-size: 11px; font-weight: 600; opacity: 0.75; }
+body[data-card-slug="kim-younghee"] .kim-work__go--video { background: var(--k-sage); color: #fff; }
+body[data-card-slug="kim-younghee"] .kim-work__go--play { background: var(--k-lemon); color: #3d3a12; }
+body[data-card-slug="kim-younghee"] .kim-work__go:focus-visible { outline: 3px solid var(--k-sage-2); outline-offset: 2px; }
+
+/* 교환 안내·바닥글 */
+body[data-card-slug="kim-younghee"] .exchange-callout {
+  background: linear-gradient(150deg, #1f6b5a 0%, #2f8a73 100%);
+  color: #fff;
+}
+body[data-card-slug="kim-younghee"] .exchange-callout__eyebrow { color: var(--k-lemon); }
+body[data-card-slug="kim-younghee"] .exchange-callout h2 { font-family: "IBM Plex Sans KR", "Noto Sans KR", sans-serif; font-weight: 700; font-size: 24px; }
+body[data-card-slug="kim-younghee"] .exchange-button {
+  background: var(--k-lemon);
+  color: #3d3a12;
+}
+body[data-card-slug="kim-younghee"] .card-footer,
+body[data-card-slug="kim-younghee"] .card-footer a { color: var(--k-muted); }
+
+/* QR 창 */
+body[data-card-slug="kim-younghee"] .qr-mode-tabs { flex-wrap: wrap; }
+body[data-card-slug="kim-younghee"] .dialog-head p { color: var(--k-sage); }
+body[data-card-slug="kim-younghee"] .dialog-head h2 { color: var(--k-ink); font-family: "IBM Plex Sans KR", "Noto Sans KR", sans-serif; font-weight: 700; }
+body[data-card-slug="kim-younghee"] .submit-button { background: var(--k-sage); color: #fff; }
+body[data-card-slug="kim-younghee"] .line-button { border-color: var(--k-sage); color: var(--k-sage); }
+body[data-card-slug="kim-younghee"] .qr-display figcaption strong { color: var(--k-ink); }
+body[data-card-slug="kim-younghee"] .qr-mode-tabs button.is-active { background: var(--k-sage); color: #fff; }
+
+@media (max-width: 360px) {
+  body[data-card-slug="kim-younghee"] .kim-id { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; }
+  body[data-card-slug="kim-younghee"] .kim-avatar { width: 96px; height: 96px; }
+  body[data-card-slug="kim-younghee"] .kim-avatar__badge { width: 40px; height: 40px; font-size: 11px; }
+  body[data-card-slug="kim-younghee"] #profile-name { font-size: 34px; }
 }
