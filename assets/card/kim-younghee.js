@@ -61,6 +61,22 @@
       label: "디지털 프로젝트 스튜디오",
       description: "웹·앱·AI 프로젝트 미팅",
       url: `${CARD_URL}?mode=studio&src=studio`
+    },
+    video: {
+      image: "../../assets/card/qr-job-video.png",
+      label: "JOB고 3분 소개영상",
+      description: "특성화고 고졸채용 올인원 학습앱",
+      hint: "상대방이 QR을 비추면 JOB고 3분 소개영상이 열립니다.",
+      shareText: "JOB고 3분 소개영상 | 유한회사 설탕과소금",
+      url: "https://app.gyo6.kr/school-materials/promo-ai-20261209-3m.html?src=card-qr"
+    },
+    stella: {
+      image: "../../assets/card/qr-stella-play.png",
+      label: "스텔라 매치 설치",
+      description: "Google Play · Android 퍼즐 게임",
+      hint: "상대방이 QR을 비추면 Google Play 설치 화면이 열립니다.",
+      shareText: "스텔라 매치 | Google Play에서 설치",
+      url: "https://play.google.com/store/apps/details?id=com.bubblenova.star&referrer=utm_source%3Dbusiness_card%26utm_medium%3Dcard_qr%26utm_campaign%3Dkim_card"
     }
   };
   const DEFAULT_QR_HINT = "상대방이 휴대전화 카메라로 QR을 비추면 디지털 명함이 열립니다.";
