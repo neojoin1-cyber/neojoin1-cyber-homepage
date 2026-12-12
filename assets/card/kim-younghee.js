@@ -6,7 +6,7 @@
   const CARD_URL = CONFIG.cardUrl || "https://gyo6.kr/card/kim-younghee/";
   const OWNER_STORAGE_KEY = CONFIG.ownerStorageKey || "gyo6.business-card.owner.kim-younghee";
   const CONTACT_MEDIA = CONFIG.contactMedia || {
-    photo: "../../assets/card/kim-younghee-profile-user-provided.jpg?v=20261201-photo1",
+    photo: "../../assets/card/kim-younghee-portrait-20261213.jpg?v=20261213-draw1",
     logo: "https://gyo6.kr/brand/logo/png/app-icon-512.png"
   };
   const PROFILE = CONFIG.profile || {
@@ -82,6 +82,9 @@
   const DEFAULT_QR_HINT = "상대방이 휴대전화 카메라로 QR을 비추면 디지털 명함이 열립니다.";
 
   const CARD_SLUG = CONFIG.cardSlug || "kim-younghee";
+  const EXCHANGE_SLUG = CONFIG.exchangeSlug || CARD_SLUG;
+  const EXCHANGE_SOURCE_PREFIX = CONFIG.exchangeSourcePrefix || "";
+  const EXCHANGE_NOTE_PREFIX = CONFIG.exchangeNotePrefix || "";
   const CONTACT_FILENAME = CONFIG.contactFilename || "kim-younghee-gyo6.vcf";
   const SHARE_TITLE = CONFIG.shareTitle || "김영희 대표·이사 | 유한회사 설탕과소금";
   const SHARE_TEXT = CONFIG.shareText || "유한회사 설탕과소금 김영희 대표·이사 디지털 명함";
@@ -426,16 +429,16 @@
         method: "POST",
         headers: { accept: "application/json", "content-type": "application/json" },
         body: JSON.stringify({
-          cardSlug: CARD_SLUG,
+          cardSlug: EXCHANGE_SLUG,
           name: data.get("name")?.toString() || "",
           phone,
           email,
           organization: data.get("organization")?.toString() || "",
           title: data.get("title")?.toString() || "",
-          note: data.get("note")?.toString() || "",
+          note: (EXCHANGE_NOTE_PREFIX + (data.get("note")?.toString() || "")).slice(0, 300),
           website: data.get("website")?.toString() || "",
           mode,
-          source,
+          source: (EXCHANGE_SOURCE_PREFIX + source).slice(0, 60),
           consent: data.get("consent") === "yes",
           consentVersion: "card-exchange-2026-08-04"
         })
