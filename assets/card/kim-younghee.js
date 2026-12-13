@@ -264,15 +264,33 @@
       window.location.href = CONTACT_VCF_URL;
       return;
     }
-    if (CONTACT_VCF_URL && device.android && !device.inApp) {
-      showToast("연락처 추가 화면에서 '저장'을 누르면 끝납니다.");
-      window.location.href = buildAndroidContactIntent();
-      return;
-    }
-    return downloadVcardFile();
+    return downloadVcardFile(device);
   }
 
-  async function downloadVcardFile() {
+  function showSaveGuide(device) {
+    if (!device.android) return;
+    document.querySelector(".save-guide")?.remove();
+    if (toast) { window.clearTimeout(toastTimer); toast.hidden = true; }
+    const sheet = document.createElement("div");
+    sheet.className = "save-guide";
+    sheet.setAttribute("role", "dialog");
+    sheet.setAttribute("aria-label", "연락처 저장 방법");
+    sheet.innerHTML = `
+      <div class="save-guide__card">
+        <p class="save-guide__title">거의 다 됐어요! 두 번만 누르면 저장돼요</p>
+        <ol>
+          <li>화면 아래에 뜬 <b>'열기'</b>를 누르세요<br><small>안 보이면 알림창의 다운로드 완료 알림을 누르세요</small></li>
+          <li>연락처 화면이 뜨면 <b>'가져오기'</b> 또는 <b>'저장'</b>을 누르세요</li>
+        </ol>
+        <button type="button" class="save-guide__close">알겠어요</button>
+      </div>`;
+    sheet.addEventListener("click", (event) => {
+      if (event.target === sheet || event.target.closest(".save-guide__close")) sheet.remove();
+    });
+    document.body.append(sheet);
+  }
+
+  async function downloadVcardFile(device = contactDevice()) {
     const buttons = [...document.querySelectorAll("[data-save-contact]")];
     buttons.forEach((button) => { button.disabled = true; });
     showToast("회사 연락처를 준비하고 있습니다.");
@@ -281,12 +299,13 @@
       const url = URL.createObjectURL(blob);
       const anchor = document.createElement("a");
       anchor.href = url;
-      anchor.download = CONTACT_FILENAME;
+      const stamp = new Date().toTimeString().slice(0, 8).replaceAll(":", "");
+      anchor.download = device.android ? CONTACT_FILENAME.replace(/\.vcf$/i, `-${stamp}.vcf`) : CONTACT_FILENAME;
       document.body.append(anchor);
       anchor.click();
       anchor.remove();
       window.setTimeout(() => URL.revokeObjectURL(url), 60000);
-      showToast(CONTACT_SUCCESS);
+      if (device.android) showSaveGuide(device); else showToast(CONTACT_SUCCESS);
     } catch {
       showToast("연락처 파일을 만들지 못했습니다. 잠시 후 다시 시도해 주세요.");
     } finally {
