@@ -277,10 +277,11 @@
     sheet.setAttribute("aria-label", "연락처 저장 방법");
     sheet.innerHTML = `
       <div class="save-guide__card">
-        <p class="save-guide__title">거의 다 됐어요! 두 번만 누르면 저장돼요</p>
+        <p class="save-guide__title">거의 다 됐어요! 세 번만 누르면 저장돼요</p>
         <ol>
-          <li>화면 아래에 뜬 <b>'열기'</b>를 누르세요<br><small>안 보이면 알림창의 다운로드 완료 알림을 누르세요</small></li>
-          <li>연락처 화면이 뜨면 <b>'가져오기'</b> 또는 <b>'저장'</b>을 누르세요</li>
+          <li>화면 위(또는 아래)에 뜬 <b>'열기'</b>를 누르세요<br><small>안 보이면 알림창의 '다운로드 완료'를 누르세요</small></li>
+          <li>앱을 고르라고 하면 <b>'연락처'</b>를 누르세요</li>
+          <li>연락처 화면에서 <b>'가져오기'</b>(또는 '저장')를 누르세요</li>
         </ol>
         <button type="button" class="save-guide__close">알겠어요</button>
       </div>`;
