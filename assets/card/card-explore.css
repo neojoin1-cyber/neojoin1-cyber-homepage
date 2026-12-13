@@ -1,0 +1,110 @@
+/* 디지털 명함 공통: 큰 연락처 저장 버튼 + 회사 둘러보기 타일 (2026-12-13) */
+.save-cta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: calc(100% - 40px);
+  margin: 18px 20px 4px;
+  padding: 16px 18px;
+  border: 0;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #1f6b57 0%, #2f8a6f 100%);
+  color: #fff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(31, 107, 87, 0.28);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.save-cta:active { transform: scale(0.97); box-shadow: 0 5px 12px rgba(31, 107, 87, 0.25); }
+.save-cta:disabled { opacity: 0.7; }
+.save-cta__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background: #fff6c9;
+  transform: rotate(-6deg);
+}
+.save-cta__icon svg { width: 28px; height: 28px; }
+.save-cta__text { display: grid; gap: 3px; }
+.save-cta__text strong { font-size: 1.15rem; letter-spacing: -0.01em; }
+.save-cta__text small { font-size: 0.85rem; opacity: 0.9; }
+.save-cta__go { margin-left: auto; font-size: 1.4rem; opacity: 0.85; }
+
+.explore {
+  margin: 22px 0 0;
+  padding: 26px 20px 8px;
+}
+.explore__eyebrow {
+  display: inline-block;
+  margin: 0 0 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #fff3c4;
+  color: #6b5300;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.explore h2 { margin: 0 0 4px; font-size: 1.3rem; letter-spacing: -0.02em; }
+.explore__lead { margin: 0 0 16px; color: #4f5d58; font-size: 0.92rem; }
+.explore__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.tile {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-height: 128px;
+  padding: 16px 14px 14px;
+  border-radius: 22px;
+  color: #17251f;
+  text-decoration: none;
+  background: var(--tile-bg, #e3f4ec);
+  box-shadow: inset 0 0 0 1px rgba(23, 37, 31, 0.05);
+  transition: transform 0.15s ease;
+}
+.tile:active { transform: scale(0.96) rotate(-1deg); }
+.tile__icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
+  background: #fff;
+  color: var(--tile-ink, #1f6b57);
+  box-shadow: 0 4px 10px rgba(23, 37, 31, 0.08);
+  transform: rotate(var(--tilt, -5deg));
+}
+.tile__icon svg { width: 26px; height: 26px; }
+.tile strong { margin-top: 4px; font-size: 1rem; letter-spacing: -0.02em; line-height: 1.3; word-break: keep-all; }
+.tile small { color: #4a5852; font-size: 0.8rem; line-height: 1.35; word-break: keep-all; }
+.tile__badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--tile-ink, #1f6b57);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+.tile--mint { --tile-bg: #dff3ea; --tile-ink: #1f6b57; --tilt: -6deg; }
+.tile--sky { --tile-bg: #e1eeff; --tile-ink: #2b5aa8; --tilt: 5deg; }
+.tile--lemon { --tile-bg: #fff4c8; --tile-ink: #7a5b00; --tilt: -4deg; }
+.tile--lilac { --tile-bg: #ece6ff; --tile-ink: #5a45a8; --tilt: 6deg; }
+.tile--pink { --tile-bg: #ffe6ee; --tile-ink: #a33a62; --tilt: -5deg; }
+.tile--leaf { --tile-bg: #e8f5d8; --tile-ink: #3f6b1f; --tilt: 4deg; }
+
+@media (prefers-reduced-motion: reduce) {
+  .save-cta, .tile { transition: none; }
+}
+@media (min-width: 720px) {
+  .explore__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
