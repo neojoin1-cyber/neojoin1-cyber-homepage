@@ -18,3 +18,4 @@
 .site-header .nav.site-six-nav .site-mobile-list a:hover,.site-header .nav.site-six-nav .site-mobile-list a:focus-visible,.site-header .nav.site-six-nav .hp-mobile-list a:hover,.site-header .nav.site-six-nav .hp-mobile-list a:focus-visible{background:#edf6e9}
 .site-header .nav.site-six-nav .site-mobile-list a[aria-current="page"],.site-header .nav.site-six-nav .hp-mobile-list a[aria-current="page"]{background:#dff0e7;color:#115d4c}
 }
+.site-header .nav.site-six-nav .navlinks a small,.site-header .nav.site-six-nav .site-mobile-list a small,.site-header .nav.site-six-nav .hp-mobile-list a small{margin-left:4px;color:#087f73;font-size:11px;font-weight:700;white-space:nowrap}
