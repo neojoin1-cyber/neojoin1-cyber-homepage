@@ -93,6 +93,7 @@
   const EXCHANGE_SOURCE_PREFIX = CONFIG.exchangeSourcePrefix || "";
   const EXCHANGE_NOTE_PREFIX = CONFIG.exchangeNotePrefix || "";
   const CONTACT_FILENAME = CONFIG.contactFilename || "kim-younghee-gyo6.vcf";
+  const CONTACT_VCF_URL = CONFIG.contactVcfUrl || "https://gyo6.kr/assets/card/kim-younghee-gyo6.vcf?v=20261213-vcf1";
   const SHARE_TITLE = CONFIG.shareTitle || "김영희 대표·이사 | 유한회사 설탕과소금";
   const SHARE_TEXT = CONFIG.shareText || "유한회사 설탕과소금 김영희 대표·이사 디지털 명함";
   const INSTALL_NAME = CONFIG.installName || `${PROFILE.name} 명함`;
@@ -226,7 +227,52 @@
     return `${lines.map(foldVcardLine).join("\r\n")}\r\n`;
   }
 
+  function contactDevice() {
+    const ua = navigator.userAgent || "";
+    const ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const android = /Android/i.test(ua);
+    const inApp = /KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|; wv\)|DaumApps|everytimeApp|BAND\//i.test(ua);
+    return { ios, android, inApp };
+  }
+
+  function buildAndroidContactIntent() {
+    const e = (value) => encodeURIComponent(String(value || ""));
+    const digits = (value) => String(value || "").replaceAll("-", "");
+    const parts = [
+      "action=android.intent.action.INSERT",
+      "type=vnd.android.cursor.dir/raw_contact",
+      `S.name=${e(PROFILE.name)}`,
+      `S.company=${e(PROFILE.organization)}`,
+      `S.job_title=${e(PROFILE.title)}`,
+      `S.phone=${e(digits(PROFILE.mobile || PROFILE.phone))}`,
+      "i.phone_type=2",
+      PROFILE.officePhone ? `S.secondary_phone=${e(digits(PROFILE.officePhone))}` : "",
+      PROFILE.officePhone ? "i.secondary_phone_type=3" : "",
+      `S.email=${e(PROFILE.email)}`,
+      "i.email_type=2",
+      PROFILE.address ? `S.postal=${e(PROFILE.address)}` : "",
+      PROFILE.address ? "i.postal_type=2" : "",
+      `S.browser_fallback_url=${e(CONTACT_VCF_URL)}`
+    ].filter(Boolean);
+    return `intent:#Intent;${parts.join(";")};end`;
+  }
+
   async function downloadVcard() {
+    const device = contactDevice();
+    if (CONTACT_VCF_URL && device.ios) {
+      showToast("열린 화면에서 '새로운 연락처 생성'을 누르면 사진까지 저장됩니다.");
+      window.location.href = CONTACT_VCF_URL;
+      return;
+    }
+    if (CONTACT_VCF_URL && device.android && !device.inApp) {
+      showToast("연락처 추가 화면에서 '저장'을 누르면 끝납니다.");
+      window.location.href = buildAndroidContactIntent();
+      return;
+    }
+    return downloadVcardFile();
+  }
+
+  async function downloadVcardFile() {
     const buttons = [...document.querySelectorAll("[data-save-contact]")];
     buttons.forEach((button) => { button.disabled = true; });
     showToast("회사 연락처를 준비하고 있습니다.");
