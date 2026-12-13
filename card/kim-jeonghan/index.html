@@ -240,6 +240,7 @@
       <p class="qr-dialog__intro">보여줄 QR을 고른 뒤, 휴대전화 화면을 상대방에게 보여주세요.</p>
       <div class="qr-mode-tabs" aria-label="보여줄 QR 선택">
         <button type="button" data-qr-mode="general">디지털 명함</button>
+        <button type="button" data-qr-mode="contact">연락처 바로 저장</button>
         <button type="button" data-qr-mode="video">JOB고 3분 영상</button>
         <button type="button" data-qr-mode="about">회사 소개</button>
       </div>
@@ -329,6 +330,14 @@
           description: "설탕과소금 AI 실전학습연구소 연구소장",
           url: "https://gyo6.kr/card/kim-jeonghan/?src=qr"
         },
+        contact: {
+          image: "../../assets/card/qr-kjh-contact.png",
+          label: "연락처 바로 저장",
+          description: "카메라로 찍으면 '연락처에 추가'가 바로 뜹니다",
+          hint: "상대방이 휴대전화 카메라로 비추면 연락처 추가 화면이 바로 열립니다.",
+          shareText: "김정한 AI 실전학습연구소장 | 유한회사 설탕과소금",
+          url: "https://gyo6.kr/card/kim-jeonghan/?src=contact-qr"
+        },
         video: {
           image: "../../assets/card/qr-kjh-job-video.png",
           label: "JOB고 3분 소개영상",
@@ -352,6 +361,6 @@
       installName: "김정한 명함"
     };
   </script>
-  <script src="../../assets/card/kim-younghee.js?v=20261213-kjh1" defer></script>
+  <script src="../../assets/card/kim-younghee.js?v=20261213-contact1" defer></script>
 </body>
 </html>

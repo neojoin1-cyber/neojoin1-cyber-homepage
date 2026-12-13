@@ -70,7 +70,14 @@
       shareText: "JOB고 3분 소개영상 | 유한회사 설탕과소금",
       url: "https://app.gyo6.kr/school-materials/promo-ai-20261209-3m.html?src=card-qr"
     },
-    stella: {
+    contact: {
+      image: "../../assets/card/qr-kyh-contact.png",
+      label: "연락처 바로 저장",
+      description: "카메라로 찍으면 '연락처에 추가'가 바로 뜹니다",
+      hint: "상대방이 휴대전화 카메라로 비추면 연락처 추가 화면이 바로 열립니다.",
+      shareText: "김영희 대표·이사 | 유한회사 설탕과소금",
+      url: `${CARD_URL}?src=contact-qr`
+    },    stella: {
       image: "../../assets/card/qr-stella-play.png",
       label: "스텔라 매치 설치",
       description: "Google Play · Android 퍼즐 게임",
@@ -89,7 +96,7 @@
   const SHARE_TITLE = CONFIG.shareTitle || "김영희 대표·이사 | 유한회사 설탕과소금";
   const SHARE_TEXT = CONFIG.shareText || "유한회사 설탕과소금 김영희 대표·이사 디지털 명함";
   const INSTALL_NAME = CONFIG.installName || `${PROFILE.name} 명함`;
-  const CONTACT_SUCCESS = CONFIG.contactSuccess || "회사 연락처 파일을 열었습니다.";
+  const CONTACT_SUCCESS = CONFIG.contactSuccess || "받은 파일을 눌러 연락처에 저장해 주세요.";
   const params = new URLSearchParams(window.location.search);
   const mode = Object.hasOwn(MODES, params.get("mode")) ? params.get("mode") : "general";
   const source = cleanParam(params.get("src"), 60) || "direct";
