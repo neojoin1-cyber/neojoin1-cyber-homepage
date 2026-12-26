@@ -22,7 +22,7 @@ export async function renderBookExtras(root, item, gallery) {
     const toc = senior ? {edition:'판매처 공개 목차의 단원별 요약입니다.',items:['글씨와 소리 설정','카카오톡 사진·영상 주고받기','사진 보관','지도와 버스 이용','키오스크 주문','병원·관공서 예약','사기 문자와 전화 구별','비밀번호와 인증번호 보호','AI와 대화 시작','사진 글자 읽기와 번역','AI 답변 확인','영상 카드 만들기'].map((title,index)=>({title:`${index+1}단원 · ${title}`}))} : tocData[item.id]
     if (toc) {
       const details = element('details', 'book-toc')
-      details.append(element('summary', '', `전체 목차 보기 · ${toc.items.length}개 항목`), element('p', 'book-note', toc.edition))
+      details.append(element('summary', '', `${senior ? '단원 요약 보기' : '전체 목차 보기'} · ${toc.items.length}개 항목`), element('p', 'book-note', toc.edition))
       const search = element('input', 'book-search')
       search.type = 'search'; search.placeholder = '목차 검색'; search.setAttribute('aria-label', `${item.name} 목차 검색`)
       const count = element('p', 'book-note', `${toc.items.length}개 항목`)
