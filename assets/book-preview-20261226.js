@@ -68,17 +68,43 @@ function showPreview(trigger, title, pages) {
   const counter = element('span', 'book-counter'); counter.setAttribute('aria-live', 'polite')
   const next = element('button', '', '다음'); next.type = 'button'
   const zoom = element('button', '', '확대'); zoom.type = 'button'; zoom.setAttribute('aria-pressed', 'false')
-  controls.append(previous, counter, next, zoom); dialog.append(header, stage, origin, controls)
+  const groups = element('div', 'book-groups')
+  const highlights = element('button', '', '처음 10장'); highlights.type = 'button'
+  const more = element('button', '', `더 둘러보기 · ${Math.max(0, pages.length - 10)}장`); more.type = 'button'
+  if (pages.length > 10) groups.append(highlights, more)
+  const hint = element('p', 'book-hint', '지면의 왼쪽·오른쪽을 누르거나 밀어서 넘길 수 있습니다. 확대 중에는 지면을 이동할 수 있습니다.')
+  controls.append(previous, counter, next, zoom); dialog.append(header, stage, origin, groups, controls, hint)
   document.body.append(dialog)
-  let index = 0, start = null
-  const show = () => { image.src = pages[index].src; image.alt = `${title} ${pages[index].label}`; origin.textContent = pages[index].label; counter.textContent = `${index + 1} / ${pages.length}`; previous.disabled = index === 0; next.disabled = index === pages.length - 1 }
-  previous.addEventListener('click', () => { if(index > 0) { index--; show() } })
-  next.addEventListener('click', () => { if(index < pages.length - 1) { index++; show() } })
+  let index = 0, start = null, suppressClickUntil = 0
+  const show = (animate = false) => {
+    image.src = pages[index].src; image.alt = `${title} ${pages[index].label}`; origin.textContent = pages[index].label; counter.textContent = `${index + 1} / ${pages.length}`; previous.disabled = index === 0; next.disabled = index === pages.length - 1
+    highlights.setAttribute('aria-pressed', String(index < 10)); more.setAttribute('aria-pressed', String(index >= 10))
+    if (animate) { image.classList.remove('is-turning'); void image.offsetWidth; image.classList.add('is-turning') }
+  }
+  previous.addEventListener('click', () => { if(index > 0) { index--; show(true) } })
+  next.addEventListener('click', () => { if(index < pages.length - 1) { index++; show(true) } })
+  highlights.addEventListener('click', () => { index = 0; show(true) })
+  more.addEventListener('click', () => { index = 10; show(true) })
   zoom.addEventListener('click', () => { const active = stage.classList.toggle('is-zoomed'); zoom.textContent = active ? '축소' : '확대'; zoom.setAttribute('aria-pressed', String(active)) })
   close.addEventListener('click', () => dialog.close())
   dialog.addEventListener('close', () => { dialog.remove(); trigger.focus() }, {once:true})
-  dialog.addEventListener('keydown', event => { if(event.key === 'ArrowLeft') previous.click(); if(event.key === 'ArrowRight') next.click() })
-  stage.addEventListener('touchstart', event => { start = event.touches[0].clientX }, {passive:true})
-  stage.addEventListener('touchend', event => { if(start === null || stage.classList.contains('is-zoomed')) return; const delta = event.changedTouches[0].clientX - start; if(delta > 50) previous.click(); if(delta < -50) next.click(); start = null }, {passive:true})
+  dialog.addEventListener('keydown', event => {
+    if (stage.classList.contains('is-zoomed')) return
+    if(event.key === 'ArrowLeft') { event.preventDefault(); previous.click() }
+    if(event.key === 'ArrowRight') { event.preventDefault(); next.click() }
+  })
+  stage.addEventListener('click', event => {
+    if (stage.classList.contains('is-zoomed') || Date.now() < suppressClickUntil || event.detail === 0) return
+    const bounds = stage.getBoundingClientRect()
+    if (event.clientX - bounds.left < bounds.width / 2) previous.click(); else next.click()
+  })
+  stage.addEventListener('touchstart', event => { start = event.touches.length === 1 ? {x:event.touches[0].clientX, y:event.touches[0].clientY} : null }, {passive:true})
+  stage.addEventListener('touchend', event => {
+    if (!start || stage.classList.contains('is-zoomed')) { start = null; return }
+    const dx = event.changedTouches[0].clientX - start.x, dy = event.changedTouches[0].clientY - start.y
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) { suppressClickUntil = Date.now() + 500; if(dx > 0) previous.click(); else next.click() }
+    start = null
+  }, {passive:true})
+  stage.addEventListener('touchcancel', () => { start = null }, {passive:true})
   show(); dialog.showModal(); close.focus()
 }
