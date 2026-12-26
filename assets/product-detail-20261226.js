@@ -40,7 +40,7 @@ try {
   if (item.id === 'stella' || item.id === 'stella-toss') gallery = [{src:'assets/stella-match-journey.webp',caption:'스텔라 매치 여정 화면'}, {src:'assets/stella-match-gameplay.webp',caption:'스텔라 매치 플레이 화면'}, {src:'assets/stella-match-world.webp',caption:'스텔라 매치 월드 화면'}]
   if (item.id === 'ad-factory') gallery.push(...[1,2,3,4].map(n=>({src:`assets/ad-creative-factory-step-0${n}.webp`,caption:`광고 제작 안내 화면 ${n}`})))
   if (item.id === 'miovera') gallery.push(...[1,2,3].map(n=>({src:`assets/miovera-free-page-0${n}.webp`,caption:`동화 공개 예시 ${n}`})))
-  if (retailGallery[item.id]) gallery.push(...retailGallery[item.id].map((src,index) => ({src,caption:`상품 소개 이미지 ${index+1}`})))
+  if (retailGallery[item.id]) gallery.push(...retailGallery[item.id].map((src,index) => ({src,caption:`${item.group === 'books' ? '출판 준비 중인 교재의 검토본 지면' : item.group === 'games' && item.status !== '출시' ? '개발 중인 게임 화면' : '상품 소개 이미지'} ${index+1}`})))
   for (const picture of gallery) { const figure = make('figure'); const open = document.createElement('a'); open.href = picture.src; open.target = '_blank'; open.rel = 'noopener noreferrer'; open.append(img(picture.src, `${item.name} ${picture.caption}`)); figure.append(open, make('figcaption','',`${picture.caption} · 눌러 크게 보기`)); grid.append(figure) }
   if (grid.children.length) media.append(grid)
   else { const summary=make('div','detail-summary'); summary.append(make('span','','상품 설명 요약 · 실제 화면 아님'),make('strong','',item.name),make('p','',item.audience || item.edition),make('small','',`${item.edition} · ${item.seller}`)); media.append(summary) }
