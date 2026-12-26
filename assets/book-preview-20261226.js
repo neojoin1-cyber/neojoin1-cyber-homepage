@@ -18,7 +18,7 @@ export async function renderBookExtras(root, item, gallery) {
     const open = element('button', 'book-preview-open', `전자책 미리보기 · ${pages.length}개 장면`)
     open.id = 'open-book-preview'
     open.type = 'button'
-    open.addEventListener('click', () => showPreview(open, item.name, pages))
+    open.addEventListener('click', () => showPreview(open, item, pages))
     block.append(open, element('p', 'book-note', senior ? '판매처에 공개된 표지와 사용 안내, 목차입니다.' : topik ? 'PBT TOPIK II 3·4급 대비 1226f 본책 감수본의 표지와 학습 지면입니다. 쪽수는 본책 PDF 기준이며 출간판은 달라질 수 있습니다.' : item.id === 'life-ko' ? '2026-12-26 보완 검토본 A5 PDF의 발췌이며 판매판과 다를 수 있습니다. 제도·이용 정보는 관련 기관의 최신 안내를 확인하세요.' : item.id.startsWith('life-') ? '등록 보류된 보완2 EPUB 원문을 세로형으로 재배치한 발췌입니다. 영어판의 PDF 지면은 별도 보완 검토본이며 실제 판매판과 다를 수 있습니다. 제도·이용 정보는 관련 기관의 최신 안내를 확인하세요.' : '출판 전 검토본의 일부입니다. 실제 전자책 구성과 다를 수 있습니다.'))
   } else block.append(element('p', 'book-note', '공개할 수 있는 내지 미리보기를 확인 중입니다.'))
   try {
@@ -50,7 +50,8 @@ export async function renderBookExtras(root, item, gallery) {
   root.append(block)
 }
 
-function showPreview(trigger, title, pages) {
+function showPreview(trigger, item, pages) {
+  const title = item.name
   const dialog = element('dialog', 'book-dialog')
   dialog.setAttribute('aria-label', `${title} 전자책 미리보기`)
   const header = element('div', 'book-dialog-header')
@@ -79,7 +80,9 @@ function showPreview(trigger, title, pages) {
   const more = element('button', '', `더 둘러보기 · ${Math.max(0, pages.length - 10)}장`); more.type = 'button'
   if (pages.length > 10) groups.append(highlights, more)
   const hint = element('p', 'book-hint', '지면의 왼쪽·오른쪽을 누르거나 밀어서 넘길 수 있습니다. 확대 중에는 지면을 이동할 수 있습니다.')
-  controls.append(previous, counter, next, zoom); dialog.append(header, stage, origin, groups, controls, hint)
+  const store = item.status === '예스24 출시' && item.url?.startsWith('https://www.yes24.com/') ? element('a', 'book-store', 'YES24에서 구매하기') : null
+  if (store) { store.href = item.url; store.target = '_blank'; store.rel = 'noopener noreferrer'; store.hidden = true }
+  controls.append(previous, counter, next, zoom); dialog.append(header, stage, origin, groups, controls, hint); if (store) dialog.append(store)
   document.body.append(dialog)
   let index = 0, start = null, suppressClickUntil = 0
   const playTurnSound = () => {
@@ -100,6 +103,7 @@ function showPreview(trigger, title, pages) {
   const show = (animate = false, direction = 1) => {
     image.src = pages[index].src; image.alt = `${title} ${pages[index].label}`; origin.textContent = pages[index].label; counter.textContent = `${index + 1} / ${pages.length}`; previous.disabled = index === 0; next.disabled = index === pages.length - 1
     highlights.setAttribute('aria-pressed', String(index < 10)); more.setAttribute('aria-pressed', String(index >= 10))
+    if (store) store.hidden = index !== pages.length - 1
     if (animate) { image.classList.remove('is-turning', 'is-turning-back'); void image.offsetWidth; if (direction < 0) image.classList.add('is-turning-back'); image.classList.add('is-turning'); playTurnSound() }
   }
   previous.addEventListener('click', () => { if(index > 0) { index--; show(true, -1) } })
