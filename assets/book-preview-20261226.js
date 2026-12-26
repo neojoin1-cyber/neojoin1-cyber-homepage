@@ -9,12 +9,14 @@ export async function renderBookExtras(root, item, gallery) {
   const senior = item.id === 'km-932130'
   const topik = item.id.startsWith('topik-')
   const block = element('section', 'book-extras')
+  block.id = 'book-extras'
   block.append(element('h2', '', '전자책 살펴보기'))
   const responseMeta = await fetch('assets/book-preview-meta-20261226.json', {cache:'no-cache'}).catch(() => null)
   const meta = responseMeta?.ok ? await responseMeta.json() : {}
   const pages = [...(item.cover ? [item.cover] : []), ...(gallery[item.id] || [])].map((src,index) => ({src,label:meta[src]?.label || (item.cover && index === 0 ? '표지' : '공개 미리보기 발췌')}))
   if (pages.length > 1) {
     const open = element('button', 'book-preview-open', `전자책 미리보기 · ${pages.length}개 장면`)
+    open.id = 'open-book-preview'
     open.type = 'button'
     open.addEventListener('click', () => showPreview(open, item.name, pages))
     block.append(open, element('p', 'book-note', senior ? '판매처에 공개된 표지와 사용 안내, 목차입니다.' : topik ? '1226d 검토판의 표지·안내와 학습 장면 발췌입니다. 문제와 답안은 제외했습니다. 유동형 EPUB에는 고정 쪽수가 없으며 출간판은 달라질 수 있습니다.' : item.id === 'life-ko' ? '이전 제작본의 발췌이며 현재 판매판과 다를 수 있습니다. 제도·이용 정보는 관련 기관의 최신 안내를 확인하세요.' : item.id.startsWith('life-') ? '등록 보류된 번역 검토본의 발췌이며 확정판과 다를 수 있습니다. 제도·이용 정보는 관련 기관의 최신 안내를 확인하세요.' : '출판 전 검토본의 일부입니다. 실제 전자책 구성과 다를 수 있습니다.'))
@@ -25,6 +27,7 @@ export async function renderBookExtras(root, item, gallery) {
     const toc = senior ? {edition:'판매처 공개 목차의 단원별 요약입니다.',items:['글씨와 소리 설정','카카오톡 사진·영상 주고받기','사진 보관','지도와 버스 이용','키오스크 주문','병원·관공서 예약','사기 문자와 전화 구별','비밀번호와 인증번호 보호','AI와 대화 시작','사진 글자 읽기와 번역','AI 답변 확인','영상 카드 만들기'].map((title,index)=>({title:`${index+1}단원 · ${title}`}))} : tocData[item.id]
     if (toc) {
       const details = element('details', 'book-toc')
+      details.id = 'book-toc'
       details.append(element('summary', '', `${senior ? '단원 요약 보기' : '전체 목차 보기'} · ${toc.items.length}개 항목`), element('p', 'book-note', toc.edition))
       const search = element('input', 'book-search')
       search.type = 'search'; search.placeholder = '목차 검색'; search.setAttribute('aria-label', `${item.name} 목차 검색`)

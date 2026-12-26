@@ -1,5 +1,6 @@
 import { descriptions } from './product-records-20261226.js'
 import { renderBookExtras } from './book-preview-20261226.js'
+import { usageFor } from './product-usage-20261226.js'
 
 const existingBookGallery = {
   job1: ['assets/gallery-followup-20261226/8ac68a9de1ca9475c7a2.webp', 'assets/gallery-followup-20261226/915a983ccf12fdefa3b4.webp'],
@@ -33,15 +34,34 @@ try {
   const copy = make('div')
   copy.append(make('span', 'detail-badge', item.status), make('h1', '', item.name), make('p', 'detail-lead', item.audience || `${item.edition}을 살펴보세요.`), make('p', 'detail-meta', `${item.edition} · ${item.seller}`))
   const actions = make('div', 'detail-actions')
+  const bookLike = item.group === 'books' || item.id === 'km-932130'
+  if (bookLike) {
+    const preview = anchor('#open-book-preview', '전자책 미리보기')
+    preview.addEventListener('click', event => { const button = document.querySelector('#open-book-preview'); if (button) { event.preventDefault(); button.click(); document.querySelector('.book-dialog')?.addEventListener('close', () => preview.focus(), {once:true}) } })
+    const toc = anchor('#book-toc', item.group === 'books' ? '전체 목차' : '단원 구성', true)
+    toc.addEventListener('click', event => { const details = document.querySelector('#book-toc'); if (details) { event.preventDefault(); details.open = true; details.scrollIntoView({behavior:'smooth',block:'start'}); details.querySelector('summary')?.focus() } })
+    actions.append(preview, toc)
+  }
+  if (!bookLike && (item.cover || retailGallery[item.id]?.length)) actions.append(anchor('#product-media', '실제 자료 보기', true))
   if (item.id === 'noli') actions.append(anchor('https://sugarandsalt.itch.io/noli', '브라우저 무료 체험 · itch.io'))
   if (item.url) actions.append(anchor(item.url, item.action || '자세히 보기'))
   else actions.append(anchor('mailto:admin@gyo6.kr?subject=상품%20출시%20문의', '출시 문의'))
   actions.append(anchor(`catalog-items.html#${item.group}`, '상품 목록 보기', true))
   copy.append(actions)
   hero.append(copy)
-  if (item.cover) hero.append(img(item.cover, `${item.name} ${item.group === 'books' ? '표지' : '소개 이미지'}`))
+  const heroImage = item.cover || (!bookLike && retailGallery[item.id]?.[0])
+  if (heroImage) hero.append(img(heroImage, `${item.name} ${item.group === 'books' ? '표지' : '상품 소개 이미지'}`))
+  if (!bookLike && heroImage) hero.classList.add('detail-hero-product')
   hero.querySelector('img')?.classList.add('detail-cover')
   root.append(hero)
+  const usage = usageFor(item.id)
+  if (usage) {
+    const example = section('이렇게 살펴보세요', '활용 예시 · 가상의 구성 설명이며 실제 제품 화면이 아닙니다.')
+    example.classList.add('detail-usage')
+    const steps = make('ol', 'usage-steps')
+    usage.forEach((text,index) => { const step = make('li'); step.append(make('span', '', ['준비','사용','확인'][index]), make('strong', '', text)); steps.append(step) })
+    example.append(steps); root.append(example)
+  }
   const info = section('누구에게, 무엇을', item.audience || `${item.name} · ${item.edition}`)
   info.append(make('p', 'detail-source', `제공 형태: ${item.edition} · 현재 상태: ${item.status} · 정보 기준일: ${item.checkedAt || data.checkedAt}`))
   if (priceData.prices?.[item.id]) info.append(make('p', 'detail-meta', `${priceData.prices[item.id]} · 판매처 ${priceData.checkedAt} 확인, 구매 전 최종 가격을 확인하세요.`))
@@ -54,19 +74,24 @@ try {
   }
   if (item.group === 'games' && item.status !== '출시') info.append(make('p', 'detail-source', '공개 체험은 등급·심사 및 안전한 공개 조건 확인 후 안내합니다.'))
   root.append(info)
+  if (bookLike) await renderBookExtras(root, item, retailGallery)
   const media = section(item.group === 'books' ? '책을 살펴보세요' : '실제 화면과 자료')
+  media.id = 'product-media'
   const grid = make('div', 'detail-gallery')
   let gallery = item.cover ? [{src:item.cover, caption:item.group === 'books' ? '실제 표지' : '기존 소개 화면'}] : []
   if (item.id === 'stella' || item.id === 'stella-toss') gallery = [{src:'assets/stella-match-journey.webp',caption:'스텔라 매치 여정 화면'}, {src:'assets/stella-match-gameplay.webp',caption:'스텔라 매치 플레이 화면'}, {src:'assets/stella-match-world.webp',caption:'스텔라 매치 월드 화면'}]
   if (item.id === 'ad-factory') gallery.push(...[1,2,3,4].map(n=>({src:`assets/ad-creative-factory-step-0${n}.webp`,caption:`광고 제작 안내 화면 ${n}`})))
   if (item.id === 'miovera') gallery.push(...[1,2,3].map(n=>({src:`assets/miovera-free-page-0${n}.webp`,caption:`동화 공개 예시 ${n}`})))
   if (existingBookGallery[item.id]) gallery.push(...existingBookGallery[item.id].map((src,index) => ({src,caption:`기존 교재 소개 이미지 ${index+1}`})))
-  if (retailGallery[item.id]) gallery.push(...retailGallery[item.id].map((src,index) => ({src,caption:`${item.group === 'books' ? '교재 제작 검토본 발췌' : item.group === 'games' && item.status !== '출시' ? '개발 중인 게임 화면' : '상품 소개 이미지'} ${index+1}`})))
-  for (const picture of gallery) { const figure = make('figure'); const open = document.createElement('a'); open.href = picture.src; open.target = '_blank'; open.rel = 'noopener noreferrer'; open.append(img(picture.src, `${item.name} ${picture.caption}`)); figure.append(open, make('figcaption','',`${picture.caption} · 눌러 크게 보기`)); grid.append(figure) }
-  if (grid.children.length) media.append(grid)
+  if (retailGallery[item.id]) gallery.push(...retailGallery[item.id].slice(0, bookLike ? 3 : undefined).map((src,index) => ({src,caption:`${item.group === 'books' ? '교재 제작 검토본 발췌' : item.group === 'games' && item.status !== '출시' ? '개발 중인 게임 화면' : '상품 소개 이미지'} ${index+1}`})))
+  const moreGrid = make('div', 'detail-gallery')
+  gallery.forEach((picture,index) => { const figure = make('figure'); const open = document.createElement('a'); open.href = picture.src; open.target = '_blank'; open.rel = 'noopener noreferrer'; open.append(img(picture.src, `${item.name} ${picture.caption}`)); figure.append(open, make('figcaption','',`${picture.caption} · 눌러 크게 보기`)); (bookLike && index >= 3 ? moreGrid : grid).append(figure) })
+  if (grid.children.length) {
+    media.append(grid)
+    if (moreGrid.children.length) { const more = make('details', 'detail-gallery-more'); more.append(make('summary', '', '소개 이미지 더 보기'), moreGrid); media.append(more) }
+  }
   else { const summary=make('div','detail-summary'); summary.append(make('span','','상품 설명 요약 · 실제 화면 아님'),make('strong','',item.name),make('p','',item.audience || item.edition),make('small','',`${item.edition} · ${item.seller}`)); media.append(summary) }
   root.append(media)
-  if (item.group === 'books' || item.id === 'km-932130') await renderBookExtras(root, item, retailGallery)
   const related = section('함께 살펴보기')
   const links = make('div','detail-related')
   const others = items.filter(x => x.group === item.group && x.id !== item.id).slice(0,3)

@@ -1,3 +1,5 @@
+import { usageFor } from './product-usage-20261226.js'
+
 const sections = [
   ['books', '교재', '예스24에 출시한 판본과 개발을 마친 판본을 구분합니다.'],
   ['games', '게임', '스토어별 제공 상태를 각각 표시합니다.'],
@@ -80,6 +82,8 @@ function card(item, checkedAt, gallery = {}, priceData = {}) {
   copy.append(make('p', 'record-meta', `${item.edition} · ${item.seller}`))
   if (priceData.prices?.[item.id]) copy.append(make('p', 'record-meta', `${priceData.prices[item.id]} · 판매처 ${priceData.checkedAt} 확인`))
   if (item.audience) copy.append(make('p', '', item.audience))
+  const example = usageFor(item.id)
+  if (example) copy.append(make('p', 'record-usage', `${example[0]} → ${example[2]}`))
   if (item.group === 'books' && item.status === '개발완료') copy.append(make('p', '', '출판 준비 중입니다. 공개 가능한 내지와 출시 일정은 확인 후 안내합니다.'))
   copy.append(make('p', 'record-verify', `정보 기준일 ${item.checkedAt || checkedAt}`))
   const actions = make('div', 'record-actions')
