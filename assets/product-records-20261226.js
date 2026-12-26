@@ -109,8 +109,8 @@ if (document.querySelector('#record-sections')) try {
   const all = [...data.items, ...gumroad]
   const root = document.querySelector('#record-sections')
   const groups = root.dataset.groups?.split(',')
-  for (const [id, title, description] of sections) {
-    if (groups && !groups.includes(id)) continue
+  const selectedSections = groups ? groups.map(id => sections.find(section => section[0] === id)).filter(Boolean) : sections
+  for (const [id, title, description] of selectedSections) {
     const section = make('section', 'record-section')
     section.id = id
     section.append(make('h2', '', title), make('p', '', description))
