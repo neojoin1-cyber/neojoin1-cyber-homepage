@@ -1,4 +1,4 @@
-import { usageFor } from './product-usage-20261226.js'
+import { usageFor, usageIcon } from './product-usage-20261226.js'
 
 const sections = [
   ['books', '교재', '예스24에 출시한 판본과 개발을 마친 판본을 구분합니다.'],
@@ -72,8 +72,13 @@ function card(item, checkedAt, gallery = {}, priceData = {}) {
     article.append(img)
   } else {
     const visual = make('div', 'record-visual')
-    visual.setAttribute('aria-hidden', 'true')
-    visual.append(make('span', 'record-visual-kind', item.visualKind || item.edition), make('strong', '', item.name), make('span', 'record-visual-source', item.seller))
+    visual.append(make('span', 'record-visual-kind', '활용 흐름 · 구성 설명'))
+    const example = usageFor(item.id)
+    if (example) {
+      const flow = make('div', 'record-flow')
+      example.forEach((step,index) => { const node = make('div', 'record-flow-step'); node.append(usageIcon(index), make('span', '', step)); flow.append(node) })
+      visual.append(flow)
+    } else visual.append(make('strong', '', item.name))
     article.append(visual)
   }
   const copy = make('div', 'record-copy')

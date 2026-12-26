@@ -1,6 +1,6 @@
 import { descriptions } from './product-records-20261226.js'
 import { renderBookExtras } from './book-preview-20261226.js'
-import { usageFor } from './product-usage-20261226.js'
+import { usageFor, usageIcon } from './product-usage-20261226.js'
 
 const existingBookGallery = {
   job1: ['assets/gallery-followup-20261226/8ac68a9de1ca9475c7a2.webp', 'assets/gallery-followup-20261226/915a983ccf12fdefa3b4.webp'],
@@ -50,7 +50,7 @@ try {
   copy.append(actions)
   hero.append(copy)
   const heroImage = item.cover || (!bookLike && retailGallery[item.id]?.[0])
-  if (heroImage) hero.append(img(heroImage, `${item.name} ${item.group === 'books' ? '표지' : '상품 소개 이미지'}`))
+  if (heroImage) hero.append(img(heroImage, item.id === 'zerohold' ? 'ZeroHold 공개 화면, 표시된 점검 수치는 예시' : `${item.name} ${item.group === 'books' ? '표지' : '상품 소개 이미지'}`))
   if (!bookLike && heroImage) hero.classList.add('detail-hero-product')
   hero.querySelector('img')?.classList.add('detail-cover')
   root.append(hero)
@@ -59,10 +59,11 @@ try {
     const example = section('이렇게 살펴보세요', '활용 예시 · 가상의 구성 설명이며 실제 제품 화면이 아닙니다.')
     example.classList.add('detail-usage')
     const steps = make('ol', 'usage-steps')
-    usage.forEach((text,index) => { const step = make('li'); step.append(make('span', '', ['준비','사용','확인'][index]), make('strong', '', text)); steps.append(step) })
+    usage.forEach((text,index) => { const step = make('li'), copy = make('div', 'usage-step-copy'); copy.append(make('span', '', ['준비','사용','확인'][index]), make('strong', '', text)); step.append(usageIcon(index), copy); steps.append(step) })
     example.append(steps); root.append(example)
   }
   const info = section('누구에게, 무엇을', item.audience || `${item.name} · ${item.edition}`)
+  if (item.id === 'zerohold') info.append(make('p', 'detail-source', '공개 사이트 화면의 주문·점검 수치는 설명을 위한 예시입니다.'))
   info.append(make('p', 'detail-source', `제공 형태: ${item.edition} · 현재 상태: ${item.status} · 정보 기준일: ${item.checkedAt || data.checkedAt}`))
   if (priceData.prices?.[item.id]) info.append(make('p', 'detail-meta', `${priceData.prices[item.id]} · 판매처 ${priceData.checkedAt} 확인, 구매 전 최종 가격을 확인하세요.`))
   if (item.id === 'km-932130') {
@@ -83,7 +84,7 @@ try {
   if (item.id === 'ad-factory') gallery.push(...[1,2,3,4].map(n=>({src:`assets/ad-creative-factory-step-0${n}.webp`,caption:`광고 제작 안내 화면 ${n}`})))
   if (item.id === 'miovera') gallery.push(...[1,2,3].map(n=>({src:`assets/miovera-free-page-0${n}.webp`,caption:`동화 공개 예시 ${n}`})))
   if (existingBookGallery[item.id]) gallery.push(...existingBookGallery[item.id].map((src,index) => ({src,caption:`기존 교재 소개 이미지 ${index+1}`})))
-  if (retailGallery[item.id]) gallery.push(...retailGallery[item.id].slice(0, bookLike ? 3 : undefined).map((src,index) => ({src,caption:`${item.group === 'books' ? '교재 제작 검토본 발췌' : item.group === 'games' && item.status !== '출시' ? '개발 중인 게임 화면' : '상품 소개 이미지'} ${index+1}`})))
+  if (retailGallery[item.id]) gallery.push(...retailGallery[item.id].slice(0, bookLike ? 3 : undefined).map((src,index) => ({src,caption:item.id === 'zerohold' ? '공개 사이트 화면 · 표시된 점검 수치는 예시' : `${item.group === 'books' ? '교재 제작 검토본 발췌' : item.group === 'games' && item.status !== '출시' ? '개발 중인 게임 화면' : '상품 소개 이미지'} ${index+1}`})))
   const moreGrid = make('div', 'detail-gallery')
   gallery.forEach((picture,index) => { const figure = make('figure'); const open = document.createElement('a'); open.href = picture.src; open.target = '_blank'; open.rel = 'noopener noreferrer'; open.append(img(picture.src, `${item.name} ${picture.caption}`)); figure.append(open, make('figcaption','',`${picture.caption} · 눌러 크게 보기`)); (bookLike && index >= 3 ? moreGrid : grid).append(figure) })
   if (grid.children.length) {

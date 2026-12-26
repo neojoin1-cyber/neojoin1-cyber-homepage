@@ -47,3 +47,23 @@ const examples = {
   'gumroad-free-expense-mileage-log-lite': ['사업 경비·이동 자료 준비','무료 Lite 버전 살펴보기','필요한 기록 시작']
 }
 export function usageFor(id) { return examples[id] }
+
+export function usageIcon(index) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+  svg.setAttribute('viewBox', '0 0 24 24')
+  svg.setAttribute('aria-hidden', 'true')
+  svg.classList.add('usage-icon')
+  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path')
+  path.setAttribute('d', [
+    'M6 3h9l3 3v15H6z M14 3v4h4 M9 11h6 M9 15h6',
+    'M4 5h16v14H4z M4 10h16 M10 10v9 M14 14h3',
+    'M5 12l4 4 10-10 M5 20h14'
+  ][index])
+  path.setAttribute('fill', 'none')
+  path.setAttribute('stroke', 'currentColor')
+  path.setAttribute('stroke-width', '1.7')
+  path.setAttribute('stroke-linecap', 'round')
+  path.setAttribute('stroke-linejoin', 'round')
+  svg.append(path)
+  return svg
+}
