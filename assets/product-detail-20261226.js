@@ -49,7 +49,7 @@ try {
   actions.append(anchor(`catalog-items.html#${item.group}`, '상품 목록 보기', true))
   copy.append(actions)
   hero.append(copy)
-  const heroImage = item.cover || (!bookLike && retailGallery[item.id]?.[0])
+  const heroImage = item.id === 'last' ? retailGallery[item.id]?.[0] : item.cover || (!bookLike && retailGallery[item.id]?.[0])
   if (heroImage) hero.append(img(heroImage, item.id === 'zerohold' ? 'ZeroHold 공개 화면, 표시된 점검 수치는 예시' : `${item.name} ${item.group === 'books' ? '표지' : '상품 소개 이미지'}`))
   if (!bookLike && heroImage) hero.classList.add('detail-hero-product')
   hero.querySelector('img')?.classList.add('detail-cover')
@@ -74,12 +74,14 @@ try {
     info.append(contents)
   }
   if (item.group === 'games' && item.status !== '출시') info.append(make('p', 'detail-source', '공개 체험은 등급·심사 및 안전한 공개 조건 확인 후 안내합니다.'))
+  if (item.id === 'last') info.append(make('p', 'detail-source', 'PC판 개발완료 · 출시 준비 중. 기존 플랫폼 심사 및 등급 절차를 기다리고 있으며, 1.3.1과 영어판의 출시 여부는 확정되지 않았습니다. 직접 작성한 고유 사건 143건(7 + 60 + 60 + 16)과 정기 조사 4,800개 조합은 별개의 구성입니다.'))
   root.append(info)
   if (bookLike) await renderBookExtras(root, item, retailGallery)
   const media = section(item.group === 'books' ? '책을 살펴보세요' : '실제 화면과 자료')
   media.id = 'product-media'
   const grid = make('div', 'detail-gallery')
   let gallery = item.cover ? [{src:item.cover, caption:item.group === 'books' ? '실제 표지' : '기존 소개 화면'}] : []
+  if (item.id === 'last') gallery = []
   if (item.id === 'stella' || item.id === 'stella-toss') gallery = [{src:'assets/stella-match-journey.webp',caption:'스텔라 매치 여정 화면'}, {src:'assets/stella-match-gameplay.webp',caption:'스텔라 매치 플레이 화면'}, {src:'assets/stella-match-world.webp',caption:'스텔라 매치 월드 화면'}]
   if (item.id === 'ad-factory') gallery.push(...[1,2,3,4].map(n=>({src:`assets/ad-creative-factory-step-0${n}.webp`,caption:`광고 제작 안내 화면 ${n}`})))
   if (item.id === 'miovera') gallery.push(...[1,2,3].map(n=>({src:`assets/miovera-free-page-0${n}.webp`,caption:`동화 공개 예시 ${n}`})))
