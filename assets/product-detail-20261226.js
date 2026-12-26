@@ -1,5 +1,5 @@
 import { descriptions } from './product-records-20261226.js'
-import { renderBookExtras } from './book-preview-20261226.js?v=20261227turn'
+import { renderBookExtras } from './book-preview-20261226.js?v=20261227leaf'
 import { usageFor, usageIcon } from './product-usage-20261226.js'
 
 const existingBookGallery = {

@@ -56,12 +56,18 @@ function showPreview(trigger, title, pages) {
   const header = element('div', 'book-dialog-header')
   const heading = element('h2', '', title)
   const close = element('button', '', '닫기'); close.type = 'button'
-  header.append(heading, close)
+  const sound = element('button', 'book-sound'); sound.type = 'button'
+  let soundEnabled = true, audioContext = null
+  try { soundEnabled = localStorage.getItem('book-preview-sound') !== 'off' } catch {}
+  const updateSound = () => { sound.textContent = soundEnabled ? '소리 끄기' : '소리 켜기'; sound.setAttribute('aria-pressed', String(soundEnabled)); sound.setAttribute('aria-label', soundEnabled ? '책장 소리 끄기' : '책장 소리 켜기') }
+  sound.addEventListener('click', () => { soundEnabled = !soundEnabled; try { localStorage.setItem('book-preview-sound', soundEnabled ? 'on' : 'off') } catch {}; updateSound() })
+  updateSound(); header.append(heading, sound, close)
   const stage = element('div', 'book-stage')
+  const sheet = element('div', 'book-sheet')
   const image = element('img', 'book-page'); image.alt = `${title} 미리보기`
   const watermark = element('span', 'book-watermark', '공개 견본 · 설탕과소금')
   watermark.setAttribute('aria-hidden', 'true')
-  stage.append(image, watermark)
+  sheet.append(image); stage.append(sheet, watermark)
   const origin = element('p', 'book-original'); origin.setAttribute('aria-live', 'polite')
   const controls = element('div', 'book-controls')
   const previous = element('button', '', '이전'); previous.type = 'button'
@@ -76,18 +82,33 @@ function showPreview(trigger, title, pages) {
   controls.append(previous, counter, next, zoom); dialog.append(header, stage, origin, groups, controls, hint)
   document.body.append(dialog)
   let index = 0, start = null, suppressClickUntil = 0
-  const show = (animate = false) => {
+  const playTurnSound = () => {
+    if (!soundEnabled || stage.classList.contains('is-zoomed')) return
+    try {
+      const Context = window.AudioContext || window.webkitAudioContext
+      if (!Context) return
+      audioContext ||= new Context()
+      if (audioContext.state === 'suspended') audioContext.resume().catch(() => {})
+      const duration = .13, buffer = audioContext.createBuffer(1, Math.floor(audioContext.sampleRate * duration), audioContext.sampleRate), samples = buffer.getChannelData(0)
+      for (let i = 0; i < samples.length; i++) samples[i] = (Math.random() * 2 - 1) * (1 - i / samples.length)
+      const source = audioContext.createBufferSource(), filter = audioContext.createBiquadFilter(), gain = audioContext.createGain(), now = audioContext.currentTime
+      source.buffer = buffer; filter.type = 'bandpass'; filter.frequency.value = 1800; filter.Q.value = .7
+      gain.gain.setValueAtTime(.0001, now); gain.gain.exponentialRampToValueAtTime(.025, now + .012); gain.gain.exponentialRampToValueAtTime(.0001, now + duration)
+      source.connect(filter).connect(gain).connect(audioContext.destination); source.start(now); source.stop(now + duration)
+    } catch {}
+  }
+  const show = (animate = false, direction = 1) => {
     image.src = pages[index].src; image.alt = `${title} ${pages[index].label}`; origin.textContent = pages[index].label; counter.textContent = `${index + 1} / ${pages.length}`; previous.disabled = index === 0; next.disabled = index === pages.length - 1
     highlights.setAttribute('aria-pressed', String(index < 10)); more.setAttribute('aria-pressed', String(index >= 10))
-    if (animate) { image.classList.remove('is-turning'); void image.offsetWidth; image.classList.add('is-turning') }
+    if (animate) { image.classList.remove('is-turning', 'is-turning-back'); void image.offsetWidth; if (direction < 0) image.classList.add('is-turning-back'); image.classList.add('is-turning'); playTurnSound() }
   }
-  previous.addEventListener('click', () => { if(index > 0) { index--; show(true) } })
+  previous.addEventListener('click', () => { if(index > 0) { index--; show(true, -1) } })
   next.addEventListener('click', () => { if(index < pages.length - 1) { index++; show(true) } })
-  highlights.addEventListener('click', () => { index = 0; show(true) })
-  more.addEventListener('click', () => { index = 10; show(true) })
+  highlights.addEventListener('click', () => { if (index !== 0) { index = 0; show(true, -1) } })
+  more.addEventListener('click', () => { if (index !== 10) { index = 10; show(true) } })
   zoom.addEventListener('click', () => { const active = stage.classList.toggle('is-zoomed'); zoom.textContent = active ? '축소' : '확대'; zoom.setAttribute('aria-pressed', String(active)) })
   close.addEventListener('click', () => dialog.close())
-  dialog.addEventListener('close', () => { dialog.remove(); trigger.focus() }, {once:true})
+  dialog.addEventListener('close', () => { if (audioContext) audioContext.close().catch(() => {}); dialog.remove(); trigger.focus() }, {once:true})
   dialog.addEventListener('keydown', event => {
     if (stage.classList.contains('is-zoomed')) return
     if(event.key === 'ArrowLeft') { event.preventDefault(); previous.click() }
