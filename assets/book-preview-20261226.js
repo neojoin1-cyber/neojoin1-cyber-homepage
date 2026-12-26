@@ -19,7 +19,7 @@ export async function renderBookExtras(root, item, gallery) {
     open.id = 'open-book-preview'
     open.type = 'button'
     open.addEventListener('click', () => showPreview(open, item.name, pages))
-    block.append(open, element('p', 'book-note', senior ? '판매처에 공개된 표지와 사용 안내, 목차입니다.' : topik ? 'PBT TOPIK II 3·4급 대비 1226f 본책 감수본의 표지와 학습 지면입니다. 쪽수는 본책 PDF 기준이며 출간판은 달라질 수 있습니다.' : item.id === 'life-ko' ? '이전 제작본의 발췌이며 현재 판매판과 다를 수 있습니다. 제도·이용 정보는 관련 기관의 최신 안내를 확인하세요.' : item.id.startsWith('life-') ? '등록 보류된 번역 검토본의 발췌이며 확정판과 다를 수 있습니다. 제도·이용 정보는 관련 기관의 최신 안내를 확인하세요.' : '출판 전 검토본의 일부입니다. 실제 전자책 구성과 다를 수 있습니다.'))
+    block.append(open, element('p', 'book-note', senior ? '판매처에 공개된 표지와 사용 안내, 목차입니다.' : topik ? 'PBT TOPIK II 3·4급 대비 1226f 본책 감수본의 표지와 학습 지면입니다. 쪽수는 본책 PDF 기준이며 출간판은 달라질 수 있습니다.' : item.id === 'life-ko' ? '2026-12-26 보완 검토본 A5 PDF의 발췌이며 판매판과 다를 수 있습니다. 제도·이용 정보는 관련 기관의 최신 안내를 확인하세요.' : item.id.startsWith('life-') ? '등록 보류된 보완2 EPUB 원문을 세로형으로 재배치한 발췌입니다. 영어판의 PDF 지면은 별도 보완 검토본이며 실제 판매판과 다를 수 있습니다. 제도·이용 정보는 관련 기관의 최신 안내를 확인하세요.' : '출판 전 검토본의 일부입니다. 실제 전자책 구성과 다를 수 있습니다.'))
   } else block.append(element('p', 'book-note', '공개할 수 있는 내지 미리보기를 확인 중입니다.'))
   try {
     const response = await fetch('assets/book-toc-preview-20261226.json', {cache:'no-cache'})
@@ -59,7 +59,9 @@ function showPreview(trigger, title, pages) {
   header.append(heading, close)
   const stage = element('div', 'book-stage')
   const image = element('img', 'book-page'); image.alt = `${title} 미리보기`
-  stage.append(image)
+  const watermark = element('span', 'book-watermark', '공개 견본 · 설탕과소금')
+  watermark.setAttribute('aria-hidden', 'true')
+  stage.append(image, watermark)
   const origin = element('p', 'book-original'); origin.setAttribute('aria-live', 'polite')
   const controls = element('div', 'book-controls')
   const previous = element('button', '', '이전'); previous.type = 'button'
