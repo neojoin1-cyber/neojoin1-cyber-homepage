@@ -1,0 +1,41 @@
+// Keep the existing summary cards aligned with the shared product records.
+try {
+  const response = await fetch('assets/product-records-20261226.json', {cache: 'no-cache'})
+  if (!response.ok) throw new Error('catalog unavailable')
+  const {items} = await response.json()
+  for (const card of document.querySelectorAll('.rc-book, .rc-game, #apps article, .rc-feature')) {
+    const title = card.querySelector('h3')?.textContent.trim()
+    const group = card.classList.contains('rc-book') ? 'books' : card.classList.contains('rc-game') ? 'games' : 'apps'
+    const item = items.find(record => record.group === group && (record.name === title || (record.id === 'jobgo' && title?.startsWith('JOB고'))))
+    if (!item) continue
+    const detail = document.createElement('a')
+    detail.className = 'rc-detail-link'
+    detail.href = `product-detail.html?id=${encodeURIComponent(item.id)}`
+    detail.textContent = '상품 상세 보기 →'
+    card.querySelector('h3')?.parentElement?.append(detail)
+    if (card.classList.contains('rc-feature')) continue
+    const badge = card.querySelector('.rc-badge')
+    if (badge) {
+      badge.textContent = item.status
+      badge.className = `rc-badge ${item.status === '출시' || item.status === '예스24 출시' ? 'rc-live' : 'rc-wait'}`
+    }
+    let action = card.querySelector('a[data-record-cta]')
+    if (!action && item.url) {
+      action = card.querySelector('a.rc-link')
+      if (!action) {
+        action = document.createElement('a')
+        action.className = 'rc-link'
+        card.querySelector('div')?.append(action)
+      }
+      if (action) action.dataset.recordCta = item.id
+    }
+    if (action && item.url) {
+      action.href = item.url
+      action.textContent = `${item.action || '자세히 보기'} ↗`
+    } else if (action && !item.url) {
+      action.remove()
+    }
+  }
+} catch {
+  // The original static summary remains available if the catalog cannot load.
+}

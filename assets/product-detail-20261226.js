@@ -1,0 +1,57 @@
+import { descriptions } from './product-records-20261226.js'
+
+const root = document.querySelector('#product-detail')
+const make = (tag, className, value) => { const el = document.createElement(tag); if (className) el.className = className; if (value) el.textContent = value; return el }
+const anchor = (href, label, secondary = false) => { const a = make('a', `detail-button${secondary ? ' secondary' : ''}`, label); a.href = href; if (/^https:\/\//.test(href)) { a.target = '_blank'; a.rel = 'noopener noreferrer' }; return a }
+const img = (src, alt) => { const element = document.createElement('img'); element.src = src; element.alt = alt; element.loading = 'lazy'; return element }
+const section = (title, text) => { const el = make('section', 'detail-section'); el.append(make('h2', '', title)); if (text) el.append(make('p', '', text)); return el }
+
+try {
+  const response = await fetch('assets/product-records-20261226.json', {cache:'no-cache'})
+  if (!response.ok) throw new Error('catalog unavailable')
+  const data = await response.json()
+  const retailResponse = await fetch('assets/retail-preview-index-20261226.json', {cache:'no-cache'})
+  const retailGallery = retailResponse.ok ? await retailResponse.json() : {}
+  const gumroad = data.gumroad.map(([slug, name, overrides = {}]) => ({...data.gumroadDefaults, id:`gumroad-${slug}`, group:'gumroad', name, edition:/sample|lite/i.test(slug) ? '무료 샘플' : data.gumroadDefaults.edition, url:`https://sugarandsalt.gumroad.com/l/${slug}`, action:/sample|lite/i.test(slug) ? '무료 샘플 보기' : 'Gumroad에서 보기', audience:descriptions[slug], ...overrides}))
+  const items = [...data.items, ...gumroad]
+  const id = new URLSearchParams(location.search).get('id')
+  const item = items.find(x => x.id === id)
+  if (!item) throw new Error('unknown product')
+  root.replaceChildren()
+  document.title = `${item.name} | 설탕과소금 상품 상세`
+  const hero = make('section', 'detail-hero')
+  const copy = make('div')
+  copy.append(make('span', 'detail-badge', item.status), make('h1', '', item.name), make('p', 'detail-lead', item.audience || `${item.edition}을 살펴보세요.`), make('p', 'detail-meta', `${item.edition} · ${item.seller}`))
+  const actions = make('div', 'detail-actions')
+  if (item.url) actions.append(anchor(item.url, item.action || '자세히 보기'))
+  else actions.append(anchor('mailto:admin@gyo6.kr?subject=상품%20출시%20문의', '출시 문의'))
+  actions.append(anchor(`catalog-items.html#${item.group}`, '상품 목록 보기', true))
+  copy.append(actions)
+  hero.append(copy)
+  if (item.cover) hero.append(img(item.cover, `${item.name} ${item.group === 'books' ? '표지' : '소개 이미지'}`))
+  hero.querySelector('img')?.classList.add('detail-cover')
+  root.append(hero)
+  const info = section('누구에게, 무엇을', item.audience || `${item.name} · ${item.edition}`)
+  info.append(make('p', 'detail-source', `제공 형태: ${item.edition} · 현재 상태: ${item.status} · 정보 기준일: ${item.checkedAt || data.checkedAt}`))
+  root.append(info)
+  const media = section(item.group === 'books' ? '책을 살펴보세요' : '실제 화면과 자료')
+  const grid = make('div', 'detail-gallery')
+  let gallery = item.cover ? [{src:item.cover, caption:item.group === 'books' ? '실제 표지' : '기존 소개 화면'}] : []
+  if (item.id === 'stella' || item.id === 'stella-toss') gallery = [{src:'assets/stella-match-journey.webp',caption:'스텔라 매치 여정 화면'}, {src:'assets/stella-match-gameplay.webp',caption:'스텔라 매치 플레이 화면'}, {src:'assets/stella-match-world.webp',caption:'스텔라 매치 월드 화면'}]
+  if (item.id === 'ad-factory') gallery.push(...[1,2,3,4].map(n=>({src:`assets/ad-creative-factory-step-0${n}.webp`,caption:`광고 제작 안내 화면 ${n}`})))
+  if (item.id === 'miovera') gallery.push(...[1,2,3].map(n=>({src:`assets/miovera-free-page-0${n}.webp`,caption:`동화 공개 예시 ${n}`})))
+  if (retailGallery[item.id]) gallery.push(...retailGallery[item.id].map((src,index) => ({src,caption:`상품 소개 이미지 ${index+1}`})))
+  for (const picture of gallery) { const figure = make('figure'); const open = document.createElement('a'); open.href = picture.src; open.target = '_blank'; open.rel = 'noopener noreferrer'; open.append(img(picture.src, `${item.name} ${picture.caption}`)); figure.append(open, make('figcaption','',`${picture.caption} · 눌러 크게 보기`)); grid.append(figure) }
+  if (grid.children.length) media.append(grid)
+  else { const summary=make('div','detail-summary'); summary.append(make('span','','상품 설명 요약 · 실제 화면 아님'),make('strong','',item.name),make('p','',item.audience || item.edition),make('small','',`${item.edition} · ${item.seller}`)); media.append(summary) }
+  root.append(media)
+  const related = section('함께 살펴보기')
+  const links = make('div','detail-related')
+  const others = items.filter(x => x.group === item.group && x.id !== item.id).slice(0,3)
+  for (const other of others) links.append(anchor(`product-detail.html?id=${encodeURIComponent(other.id)}`,other.name,true))
+  if (item.id === 'noli') links.append(anchor('product-detail.html?id=gumroad-noli-three-korean-folk-games','같은 NOLI · Gumroad판',true))
+  if (item.id === 'gumroad-noli-three-korean-folk-games') links.append(anchor('product-detail.html?id=noli','같은 NOLI · itch.io판',true))
+  related.append(links); root.append(related)
+} catch {
+  root.replaceChildren(make('p','detail-empty','상품 정보를 찾지 못했습니다. 전체 상품 목록에서 다시 선택해 주세요.'), anchor('catalog-items.html','상품 목록 보기'))
+}
