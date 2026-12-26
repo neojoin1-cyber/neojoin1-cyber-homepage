@@ -19,7 +19,7 @@ export async function renderBookExtras(root, item, gallery) {
     open.id = 'open-book-preview'
     open.type = 'button'
     open.addEventListener('click', () => showPreview(open, item.name, pages))
-    block.append(open, element('p', 'book-note', senior ? '판매처에 공개된 표지와 사용 안내, 목차입니다.' : topik ? '1226d 검토판의 표지·안내와 학습 장면 발췌입니다. 문제와 답안은 제외했습니다. 유동형 EPUB에는 고정 쪽수가 없으며 출간판은 달라질 수 있습니다.' : item.id === 'life-ko' ? '이전 제작본의 발췌이며 현재 판매판과 다를 수 있습니다. 제도·이용 정보는 관련 기관의 최신 안내를 확인하세요.' : item.id.startsWith('life-') ? '등록 보류된 번역 검토본의 발췌이며 확정판과 다를 수 있습니다. 제도·이용 정보는 관련 기관의 최신 안내를 확인하세요.' : '출판 전 검토본의 일부입니다. 실제 전자책 구성과 다를 수 있습니다.'))
+    block.append(open, element('p', 'book-note', senior ? '판매처에 공개된 표지와 사용 안내, 목차입니다.' : topik ? 'PBT TOPIK II 3·4급 대비 1226f 본책 감수본의 표지와 학습 지면입니다. 쪽수는 본책 PDF 기준이며 출간판은 달라질 수 있습니다.' : item.id === 'life-ko' ? '이전 제작본의 발췌이며 현재 판매판과 다를 수 있습니다. 제도·이용 정보는 관련 기관의 최신 안내를 확인하세요.' : item.id.startsWith('life-') ? '등록 보류된 번역 검토본의 발췌이며 확정판과 다를 수 있습니다. 제도·이용 정보는 관련 기관의 최신 안내를 확인하세요.' : '출판 전 검토본의 일부입니다. 실제 전자책 구성과 다를 수 있습니다.'))
   } else block.append(element('p', 'book-note', '공개할 수 있는 내지 미리보기를 확인 중입니다.'))
   try {
     const response = await fetch('assets/book-toc-preview-20261226.json', {cache:'no-cache'})

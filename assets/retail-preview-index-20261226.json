@@ -196,40 +196,48 @@
     "assets/gallery-followup-20261226/c5fd9cceb21e7c7fe312.webp"
   ],
   "topik-ko": [
-    "assets/topik-review-samples-20261226/topik-ko-front-guide-use-e2ba84fa3f85.webp",
-    "assets/topik-review-samples-20261226/topik-ko-front-guide-helper-2e916f5c365a.webp",
-    "assets/topik-review-samples-20261226/topik-ko-front-guide-study-733979235e06.webp",
-    "assets/topik-review-samples-20261226/topik-ko-front-guide-research-68d9dc9e6614.webp",
-    "assets/topik-review-samples-20261226/topik-ko-c3-6f7b0ed5500f.webp",
-    "assets/topik-review-samples-20261226/topik-ko-c15-ec53fe44b09b.webp",
-    "assets/topik-review-samples-20261226/topik-ko-c30-6d78a31ab523.webp"
+    "assets/topik-1226f-samples/ko-pdf-0005.webp",
+    "assets/topik-1226f-samples/ko-pdf-0006.webp",
+    "assets/topik-1226f-samples/ko-pdf-0009.webp",
+    "assets/topik-1226f-samples/ko-pdf-0011.webp",
+    "assets/topik-1226f-samples/ko-pdf-0014.webp",
+    "assets/topik-1226f-samples/ko-pdf-0018.webp",
+    "assets/topik-1226f-samples/ko-pdf-0020.webp",
+    "assets/topik-1226f-samples/ko-pdf-0023.webp",
+    "assets/topik-1226f-samples/ko-pdf-0180.webp"
   ],
   "topik-en": [
-    "assets/topik-review-samples-20261226/topik-en-front-guide-use-7989c2fc6408.webp",
-    "assets/topik-review-samples-20261226/topik-en-front-guide-helper-c4f28ebbbb7a.webp",
-    "assets/topik-review-samples-20261226/topik-en-front-guide-study-0d5056b72110.webp",
-    "assets/topik-review-samples-20261226/topik-en-front-guide-research-1bb53a6d1411.webp",
-    "assets/topik-review-samples-20261226/topik-en-c3-3d37c38b612c.webp",
-    "assets/topik-review-samples-20261226/topik-en-c15-f33e6becee2f.webp",
-    "assets/topik-review-samples-20261226/topik-en-c30-891e53802f21.webp"
+    "assets/topik-1226f-samples/en-pdf-0005.webp",
+    "assets/topik-1226f-samples/en-pdf-0007.webp",
+    "assets/topik-1226f-samples/en-pdf-0012.webp",
+    "assets/topik-1226f-samples/en-pdf-0015.webp",
+    "assets/topik-1226f-samples/en-pdf-0020.webp",
+    "assets/topik-1226f-samples/en-pdf-0023.webp",
+    "assets/topik-1226f-samples/en-pdf-0180.webp",
+    "assets/topik-1226f-samples/en-pdf-0240.webp",
+    "assets/topik-1226f-samples/en-pdf-0300.webp"
   ],
   "topik-vi": [
-    "assets/topik-review-samples-20261226/topik-vi-front-guide-use-a2b83ae6f658.webp",
-    "assets/topik-review-samples-20261226/topik-vi-front-guide-helper-c6af9c2f9a4d.webp",
-    "assets/topik-review-samples-20261226/topik-vi-front-guide-study-cf5f1a94731b.webp",
-    "assets/topik-review-samples-20261226/topik-vi-front-guide-research-107db542f937.webp",
-    "assets/topik-review-samples-20261226/topik-vi-c3-66e11e68304f.webp",
-    "assets/topik-review-samples-20261226/topik-vi-c15-35818a2cee2f.webp",
-    "assets/topik-review-samples-20261226/topik-vi-c30-4bcee65f3f23.webp"
+    "assets/topik-1226f-samples/vi-pdf-0005.webp",
+    "assets/topik-1226f-samples/vi-pdf-0006.webp",
+    "assets/topik-1226f-samples/vi-pdf-0010.webp",
+    "assets/topik-1226f-samples/vi-pdf-0013.webp",
+    "assets/topik-1226f-samples/vi-pdf-0018.webp",
+    "assets/topik-1226f-samples/vi-pdf-0021.webp",
+    "assets/topik-1226f-samples/vi-pdf-0160.webp",
+    "assets/topik-1226f-samples/vi-pdf-0200.webp",
+    "assets/topik-1226f-samples/vi-pdf-0240.webp"
   ],
   "topik-zh": [
-    "assets/topik-review-samples-20261226/topik-zh-front-guide-use-10c5cf468548.webp",
-    "assets/topik-review-samples-20261226/topik-zh-front-guide-helper-2685dae3a3c3.webp",
-    "assets/topik-review-samples-20261226/topik-zh-front-guide-study-26ceb710ee4c.webp",
-    "assets/topik-review-samples-20261226/topik-zh-front-guide-research-5fe717a1528d.webp",
-    "assets/topik-review-samples-20261226/topik-zh-c3-5f6efe51a126.webp",
-    "assets/topik-review-samples-20261226/topik-zh-c15-704e7824ba12.webp",
-    "assets/topik-review-samples-20261226/topik-zh-c30-f13675c618ea.webp"
+    "assets/topik-1226f-samples/zh-pdf-0005.webp",
+    "assets/topik-1226f-samples/zh-pdf-0006.webp",
+    "assets/topik-1226f-samples/zh-pdf-0009.webp",
+    "assets/topik-1226f-samples/zh-pdf-0012.webp",
+    "assets/topik-1226f-samples/zh-pdf-0017.webp",
+    "assets/topik-1226f-samples/zh-pdf-0019.webp",
+    "assets/topik-1226f-samples/zh-pdf-0180.webp",
+    "assets/topik-1226f-samples/zh-pdf-0220.webp",
+    "assets/topik-1226f-samples/zh-pdf-0023.webp"
   ],
   "job2": [
     "assets/book-review-samples-20261226/job2-00004-38f2fa5f46d4.webp",
