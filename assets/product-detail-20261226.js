@@ -1,4 +1,5 @@
 import { descriptions } from './product-records-20261226.js'
+import { renderBookExtras } from './book-preview-20261226.js'
 
 const root = document.querySelector('#product-detail')
 const make = (tag, className, value) => { const el = document.createElement(tag); if (className) el.className = className; if (value) el.textContent = value; return el }
@@ -12,6 +13,8 @@ try {
   const data = await response.json()
   const retailResponse = await fetch('assets/retail-preview-index-20261226.json', {cache:'no-cache'})
   const retailGallery = retailResponse.ok ? await retailResponse.json() : {}
+  const priceResponse = await fetch('assets/public-product-prices-20261226.json', {cache:'no-cache'}).catch(() => null)
+  const priceData = priceResponse?.ok ? await priceResponse.json() : {}
   const gumroad = data.gumroad.map(([slug, name, overrides = {}]) => ({...data.gumroadDefaults, id:`gumroad-${slug}`, group:'gumroad', name, edition:/sample|lite/i.test(slug) ? '무료 샘플' : data.gumroadDefaults.edition, url:`https://sugarandsalt.gumroad.com/l/${slug}`, action:/sample|lite/i.test(slug) ? '무료 샘플 보기' : 'Gumroad에서 보기', audience:descriptions[slug], ...overrides}))
   const items = [...data.items, ...gumroad]
   const id = new URLSearchParams(location.search).get('id')
@@ -23,6 +26,7 @@ try {
   const copy = make('div')
   copy.append(make('span', 'detail-badge', item.status), make('h1', '', item.name), make('p', 'detail-lead', item.audience || `${item.edition}을 살펴보세요.`), make('p', 'detail-meta', `${item.edition} · ${item.seller}`))
   const actions = make('div', 'detail-actions')
+  if (item.id === 'noli') actions.append(anchor('https://sugarandsalt.itch.io/noli', '브라우저 무료 체험 · itch.io'))
   if (item.url) actions.append(anchor(item.url, item.action || '자세히 보기'))
   else actions.append(anchor('mailto:admin@gyo6.kr?subject=상품%20출시%20문의', '출시 문의'))
   actions.append(anchor(`catalog-items.html#${item.group}`, '상품 목록 보기', true))
@@ -33,6 +37,15 @@ try {
   root.append(hero)
   const info = section('누구에게, 무엇을', item.audience || `${item.name} · ${item.edition}`)
   info.append(make('p', 'detail-source', `제공 형태: ${item.edition} · 현재 상태: ${item.status} · 정보 기준일: ${item.checkedAt || data.checkedAt}`))
+  if (priceData.prices?.[item.id]) info.append(make('p', 'detail-meta', `${priceData.prices[item.id]} · 판매처 ${priceData.checkedAt} 확인, 구매 전 최종 가격을 확인하세요.`))
+  if (item.id === 'km-932130') {
+    info.append(make('p', 'detail-meta', 'PDF 27쪽 · 판매처에서 최종 구성을 확인하세요.'))
+    const contents = document.createElement('details')
+    contents.append(make('summary', '', '12단원 구성 보기'))
+    contents.append(make('p', '', '스마트폰 설정과 사진·지도 활용, 생활 속 예약과 보안, AI 대화·번역과 정보 확인, 영상 카드 만들기를 단계별로 다룹니다.'))
+    info.append(contents)
+  }
+  if (item.group === 'games' && item.status !== '출시') info.append(make('p', 'detail-source', '공개 체험 경로는 안전성 확인 후 안내합니다.'))
   root.append(info)
   const media = section(item.group === 'books' ? '책을 살펴보세요' : '실제 화면과 자료')
   const grid = make('div', 'detail-gallery')
@@ -45,6 +58,7 @@ try {
   if (grid.children.length) media.append(grid)
   else { const summary=make('div','detail-summary'); summary.append(make('span','','상품 설명 요약 · 실제 화면 아님'),make('strong','',item.name),make('p','',item.audience || item.edition),make('small','',`${item.edition} · ${item.seller}`)); media.append(summary) }
   root.append(media)
+  if (item.group === 'books' || item.id === 'km-932130') await renderBookExtras(root, item, retailGallery)
   const related = section('함께 살펴보기')
   const links = make('div','detail-related')
   const others = items.filter(x => x.group === item.group && x.id !== item.id).slice(0,3)

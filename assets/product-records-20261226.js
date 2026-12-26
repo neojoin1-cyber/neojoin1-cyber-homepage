@@ -58,12 +58,13 @@ function link(url, label) {
   return a
 }
 
-function card(item, checkedAt) {
+function card(item, checkedAt, gallery = {}, priceData = {}) {
   const article = make('article', 'record-card')
   article.id = `product-${item.id}`
-  if (item.cover) {
+  const cover = item.cover || gallery[item.id]?.[0]
+  if (cover) {
     const img = make('img', 'record-cover')
-    img.src = item.cover
+    img.src = cover
     img.alt = `${item.name} ${item.group === 'books' ? '표지' : '소개 이미지'}`
     img.loading = 'lazy'
     article.append(img)
@@ -77,15 +78,12 @@ function card(item, checkedAt) {
   copy.append(make('span', `record-badge${item.status === '출시' || item.status === '예스24 출시' ? '' : ' wait'}`, item.status))
   copy.append(make('h3', '', item.name))
   copy.append(make('p', 'record-meta', `${item.edition} · ${item.seller}`))
+  if (priceData.prices?.[item.id]) copy.append(make('p', 'record-meta', `${priceData.prices[item.id]} · 판매처 ${priceData.checkedAt} 확인`))
   if (item.audience) copy.append(make('p', '', item.audience))
   if (item.group === 'books' && item.status === '개발완료') copy.append(make('p', '', '출판 준비 중입니다. 공개 가능한 내지와 출시 일정은 확인 후 안내합니다.'))
   copy.append(make('p', 'record-verify', `정보 기준일 ${item.checkedAt || checkedAt}`))
   const actions = make('div', 'record-actions')
   actions.append(link(`product-detail.html?id=${encodeURIComponent(item.id)}`, '상품 상세 보기'))
-  if (item.url) actions.append(link(item.url, item.action || '자세히 보기'))
-  if (item.cover && item.group === 'books') actions.append(link(item.cover, '표지 보기'))
-  if (item.cover && item.group !== 'books' && item.status !== '출시') actions.append(link(item.cover, '소개 이미지 보기'))
-  if (!item.url && item.status !== '출시') actions.append(link('mailto:admin@gyo6.kr?subject=상품%20출시%20문의', '출시 문의'))
   copy.append(actions)
   article.append(copy)
   return article
@@ -95,6 +93,10 @@ if (document.querySelector('#record-sections')) try {
   const response = await fetch('assets/product-records-20261226.json', {cache: 'no-cache'})
   if (!response.ok) throw new Error('catalog unavailable')
   const data = await response.json()
+  const galleryResponse = await fetch('assets/retail-preview-index-20261226.json', {cache: 'no-cache'})
+  const gallery = galleryResponse.ok ? await galleryResponse.json() : {}
+  const priceResponse = await fetch('assets/public-product-prices-20261226.json', {cache: 'no-cache'}).catch(() => null)
+  const priceData = priceResponse?.ok ? await priceResponse.json() : {}
   const gumroad = data.gumroad.map(([slug, name, overrides = {}]) => ({
     ...data.gumroadDefaults,
     id: `gumroad-${slug}`, group: 'gumroad', name,
@@ -106,17 +108,20 @@ if (document.querySelector('#record-sections')) try {
   }))
   const all = [...data.items, ...gumroad]
   const root = document.querySelector('#record-sections')
+  const groups = root.dataset.groups?.split(',')
   for (const [id, title, description] of sections) {
+    if (groups && !groups.includes(id)) continue
     const section = make('section', 'record-section')
     section.id = id
     section.append(make('h2', '', title), make('p', '', description))
     const grid = make('div', 'record-grid')
-    all.filter(item => item.group === id).forEach(item => grid.append(card(item, data.checkedAt)))
+    all.filter(item => item.group === id).forEach(item => grid.append(card(item, data.checkedAt, gallery, priceData)))
     section.append(grid)
     root.append(section)
   }
-  document.querySelector('#record-loading').remove()
+  document.querySelector('#record-loading')?.remove()
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView()
 } catch {
-  document.querySelector('#record-loading').textContent = '상품 정보를 불러오지 못했습니다. 기존 상품 안내에서 확인해 주세요.'
+  const loading = document.querySelector('#record-loading')
+  if (loading) loading.textContent = '상품 정보를 불러오지 못했습니다. 기존 상품 안내에서 확인해 주세요.'
 }
