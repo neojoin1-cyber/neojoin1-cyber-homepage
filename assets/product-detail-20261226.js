@@ -91,7 +91,7 @@ try {
     media.append(grid)
     if (moreGrid.children.length) { const more = make('details', 'detail-gallery-more'); more.append(make('summary', '', '소개 이미지 더 보기'), moreGrid); media.append(more) }
   }
-  else { const summary=make('div','detail-summary'); summary.append(make('span','','상품 설명 요약 · 실제 화면 아님'),make('strong','',item.name),make('p','',item.audience || item.edition),make('small','',`${item.edition} · ${item.seller}`)); media.append(summary) }
+  else { media.querySelector('h2').textContent = '상품 구성 안내'; const summary=make('div','detail-summary'); summary.append(make('span','','상품 설명 요약 · 실제 화면 아님'),make('strong','',item.name),make('p','',item.audience || item.edition),make('small','',`${item.edition} · ${item.seller}`)); media.append(summary) }
   root.append(media)
   const related = section('함께 살펴보기')
   const links = make('div','detail-related')
