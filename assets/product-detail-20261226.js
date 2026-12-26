@@ -1,6 +1,13 @@
 import { descriptions } from './product-records-20261226.js'
 import { renderBookExtras } from './book-preview-20261226.js'
 
+const existingBookGallery = {
+  job1: ['assets/gallery-followup-20261226/8ac68a9de1ca9475c7a2.webp', 'assets/gallery-followup-20261226/915a983ccf12fdefa3b4.webp'],
+  job3: ['assets/gallery-followup-20261226/c26d21318b2182607485.webp'],
+  job4: ['assets/gallery-followup-20261226/9b5ef06faa482746950d.webp', 'assets/gallery-followup-20261226/4be0e8dddc20d1be75aa.webp'],
+  history: ['assets/gallery-followup-20261226/3d1f10958e125c2ddc86.webp']
+}
+
 const root = document.querySelector('#product-detail')
 const make = (tag, className, value) => { const el = document.createElement(tag); if (className) el.className = className; if (value) el.textContent = value; return el }
 const anchor = (href, label, secondary = false) => { const a = make('a', `detail-button${secondary ? ' secondary' : ''}`, label); a.href = href; if (/^https:\/\//.test(href)) { a.target = '_blank'; a.rel = 'noopener noreferrer' }; return a }
@@ -45,7 +52,7 @@ try {
     contents.append(make('p', '', '스마트폰 설정과 사진·지도 활용, 생활 속 예약과 보안, AI 대화·번역과 정보 확인, 영상 카드 만들기를 단계별로 다룹니다.'))
     info.append(contents)
   }
-  if (item.group === 'games' && item.status !== '출시') info.append(make('p', 'detail-source', '공개 체험 경로는 안전성 확인 후 안내합니다.'))
+  if (item.group === 'games' && item.status !== '출시') info.append(make('p', 'detail-source', '공개 체험은 등급·심사 및 안전한 공개 조건 확인 후 안내합니다.'))
   root.append(info)
   const media = section(item.group === 'books' ? '책을 살펴보세요' : '실제 화면과 자료')
   const grid = make('div', 'detail-gallery')
@@ -53,7 +60,8 @@ try {
   if (item.id === 'stella' || item.id === 'stella-toss') gallery = [{src:'assets/stella-match-journey.webp',caption:'스텔라 매치 여정 화면'}, {src:'assets/stella-match-gameplay.webp',caption:'스텔라 매치 플레이 화면'}, {src:'assets/stella-match-world.webp',caption:'스텔라 매치 월드 화면'}]
   if (item.id === 'ad-factory') gallery.push(...[1,2,3,4].map(n=>({src:`assets/ad-creative-factory-step-0${n}.webp`,caption:`광고 제작 안내 화면 ${n}`})))
   if (item.id === 'miovera') gallery.push(...[1,2,3].map(n=>({src:`assets/miovera-free-page-0${n}.webp`,caption:`동화 공개 예시 ${n}`})))
-  if (retailGallery[item.id]) gallery.push(...retailGallery[item.id].map((src,index) => ({src,caption:`${item.group === 'books' ? '출판 준비 중인 교재의 검토본 지면' : item.group === 'games' && item.status !== '출시' ? '개발 중인 게임 화면' : '상품 소개 이미지'} ${index+1}`})))
+  if (existingBookGallery[item.id]) gallery.push(...existingBookGallery[item.id].map((src,index) => ({src,caption:`기존 교재 소개 이미지 ${index+1}`})))
+  if (retailGallery[item.id]) gallery.push(...retailGallery[item.id].map((src,index) => ({src,caption:`${item.group === 'books' ? '교재 제작 검토본 발췌' : item.group === 'games' && item.status !== '출시' ? '개발 중인 게임 화면' : '상품 소개 이미지'} ${index+1}`})))
   for (const picture of gallery) { const figure = make('figure'); const open = document.createElement('a'); open.href = picture.src; open.target = '_blank'; open.rel = 'noopener noreferrer'; open.append(img(picture.src, `${item.name} ${picture.caption}`)); figure.append(open, make('figcaption','',`${picture.caption} · 눌러 크게 보기`)); grid.append(figure) }
   if (grid.children.length) media.append(grid)
   else { const summary=make('div','detail-summary'); summary.append(make('span','','상품 설명 요약 · 실제 화면 아님'),make('strong','',item.name),make('p','',item.audience || item.edition),make('small','',`${item.edition} · ${item.seller}`)); media.append(summary) }

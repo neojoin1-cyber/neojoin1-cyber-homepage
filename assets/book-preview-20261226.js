@@ -7,14 +7,17 @@ const element = (tag, className, text) => {
 
 export async function renderBookExtras(root, item, gallery) {
   const senior = item.id === 'km-932130'
+  const topik = item.id.startsWith('topik-')
   const block = element('section', 'book-extras')
   block.append(element('h2', '', '전자책 살펴보기'))
-  const pages = [...(item.cover ? [item.cover] : []), ...(gallery[item.id] || [])]
+  const responseMeta = await fetch('assets/book-preview-meta-20261226.json', {cache:'no-cache'}).catch(() => null)
+  const meta = responseMeta?.ok ? await responseMeta.json() : {}
+  const pages = [...(item.cover ? [item.cover] : []), ...(gallery[item.id] || [])].map((src,index) => ({src,label:meta[src]?.label || (item.cover && index === 0 ? '표지' : '공개 미리보기 발췌')}))
   if (pages.length > 1) {
-    const open = element('button', 'book-preview-open', `전자책 미리보기 · ${pages.length}쪽`)
+    const open = element('button', 'book-preview-open', `전자책 미리보기 · ${pages.length}개 장면`)
     open.type = 'button'
     open.addEventListener('click', () => showPreview(open, item.name, pages))
-    block.append(open, element('p', 'book-note', senior ? '판매처에 공개된 표지와 사용 안내, 목차입니다.' : '출판 전 검토본의 일부입니다. 실제 전자책 구성과 다를 수 있습니다.'))
+    block.append(open, element('p', 'book-note', senior ? '판매처에 공개된 표지와 사용 안내, 목차입니다.' : topik ? '1226d 검토판의 표지·안내와 학습 장면 발췌입니다. 문제와 답안은 제외했습니다. 유동형 EPUB에는 고정 쪽수가 없으며 출간판은 달라질 수 있습니다.' : item.id === 'life-ko' ? '이전 제작본의 발췌이며 현재 판매판과 다를 수 있습니다. 제도·이용 정보는 관련 기관의 최신 안내를 확인하세요.' : item.id.startsWith('life-') ? '등록 보류된 번역 검토본의 발췌이며 확정판과 다를 수 있습니다. 제도·이용 정보는 관련 기관의 최신 안내를 확인하세요.' : '출판 전 검토본의 일부입니다. 실제 전자책 구성과 다를 수 있습니다.'))
   } else block.append(element('p', 'book-note', '공개할 수 있는 내지 미리보기를 확인 중입니다.'))
   try {
     const response = await fetch('assets/book-toc-preview-20261226.json', {cache:'no-cache'})
@@ -54,15 +57,16 @@ function showPreview(trigger, title, pages) {
   const stage = element('div', 'book-stage')
   const image = element('img', 'book-page'); image.alt = `${title} 미리보기`
   stage.append(image)
+  const origin = element('p', 'book-original'); origin.setAttribute('aria-live', 'polite')
   const controls = element('div', 'book-controls')
   const previous = element('button', '', '이전'); previous.type = 'button'
   const counter = element('span', 'book-counter'); counter.setAttribute('aria-live', 'polite')
   const next = element('button', '', '다음'); next.type = 'button'
   const zoom = element('button', '', '확대'); zoom.type = 'button'; zoom.setAttribute('aria-pressed', 'false')
-  controls.append(previous, counter, next, zoom); dialog.append(header, stage, controls)
+  controls.append(previous, counter, next, zoom); dialog.append(header, stage, origin, controls)
   document.body.append(dialog)
   let index = 0, start = null
-  const show = () => { image.src = pages[index]; image.alt = `${title} 미리보기 ${index + 1}쪽`; counter.textContent = `${index + 1} / ${pages.length}`; previous.disabled = index === 0; next.disabled = index === pages.length - 1 }
+  const show = () => { image.src = pages[index].src; image.alt = `${title} ${pages[index].label}`; origin.textContent = pages[index].label; counter.textContent = `${index + 1} / ${pages.length}`; previous.disabled = index === 0; next.disabled = index === pages.length - 1 }
   previous.addEventListener('click', () => { if(index > 0) { index--; show() } })
   next.addEventListener('click', () => { if(index < pages.length - 1) { index++; show() } })
   zoom.addEventListener('click', () => { const active = stage.classList.toggle('is-zoomed'); zoom.textContent = active ? '축소' : '확대'; zoom.setAttribute('aria-pressed', String(active)) })
