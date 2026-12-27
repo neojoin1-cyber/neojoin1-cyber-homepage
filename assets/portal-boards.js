@@ -88,7 +88,10 @@ async function loadPosts() {
     const data = await response.json().catch(() => ({}));
     if (!response.ok || data.error) throw new Error(data.error || `HTTP ${response.status}`);
 
-    const posts = Array.isArray(data.posts) ? data.posts : [];
+    const posts = (Array.isArray(data.posts) ? data.posts : []).filter(post => !(
+      Number(post.id) === 1 && post.room === "promotion" &&
+      post.title === "교육의 다음 장을 함께 만들 전문가를 기다립니다"
+    ));
     statusEl.textContent = posts.length ? `${posts.length}개의 게시글을 표시합니다.` : "아직 표시할 게시글이 없습니다.";
     listEl.innerHTML = posts.map(renderPost).join("");
     await hydratePrivateImages(token);
