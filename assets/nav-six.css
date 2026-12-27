@@ -1,6 +1,6 @@
-/* 공통 여섯 메뉴 전용. 그 밖의 제품·법적 안내 페이지에는 적용하지 않는다. */
+/* 공통 메뉴 전용. 쇼핑 추천 추가 후 좁은 데스크톱에서도 메뉴 겹침을 방지한다. */
 .site-mobile-nav{display:none}
-@media(max-width:1050px){
+@media(max-width:1180px){
 .site-header.site-six-header{position:relative;z-index:10000}
 
 .site-header .nav.site-six-nav{display:flex;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:12px;min-height:72px;padding:11px 17px;overflow:visible;position:relative;z-index:10000}
@@ -19,3 +19,5 @@
 .site-header .nav.site-six-nav .site-mobile-list a[aria-current="page"],.site-header .nav.site-six-nav .hp-mobile-list a[aria-current="page"]{background:#dff0e7;color:#115d4c}
 }
 .site-header .nav.site-six-nav .navlinks a small,.site-header .nav.site-six-nav .site-mobile-list a small,.site-header .nav.site-six-nav .hp-mobile-list a small{margin-left:4px;color:#087f73;font-size:11px;font-weight:700;white-space:nowrap}
+@media(min-width:1181px){.site-header .nav.site-six-nav .navlinks{gap:2px;flex-wrap:nowrap}.site-header .nav.site-six-nav .navlinks a{font-size:clamp(12px,1.05vw,14px);padding:10px 8px}}
+.site-header .nav.site-six-nav .navlinks a[aria-current="page"]{background:#e1f1e6;color:#195d47}
