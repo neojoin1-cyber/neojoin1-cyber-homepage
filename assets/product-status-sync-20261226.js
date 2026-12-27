@@ -6,13 +6,12 @@ try {
   for (const card of document.querySelectorAll('.rc-book, .rc-game, #apps article, .rc-feature')) {
     const title = card.querySelector('h3')?.textContent.trim()
     const group = card.classList.contains('rc-book') ? 'books' : card.classList.contains('rc-game') ? 'games' : 'apps'
-    const item = items.find(record => record.group === group && (record.name === title || (record.id === 'jobgo' && title?.startsWith('JOB고'))))
+    const item = items.find(record => record.group === group && (card.dataset.recordId ? record.id === card.dataset.recordId : (record.name === title || (record.id === 'jobgo' && title?.startsWith('JOB고')))))
     if (!item) continue
-    const detail = document.createElement('a')
-    detail.className = 'rc-detail-link'
+    let detail = card.querySelector('a.rc-detail-link')
+    if (!detail) { detail = document.createElement('a'); detail.className = 'rc-detail-link'; card.querySelector('h3')?.parentElement?.append(detail) }
     detail.href = `product-detail.html?id=${encodeURIComponent(item.id)}`
-    detail.textContent = '상품 상세 보기 →'
-    card.querySelector('h3')?.parentElement?.append(detail)
+    if (!detail.textContent.trim()) detail.textContent = '상품 상세 보기 →'
     if (card.classList.contains('rc-feature')) continue
     const badge = card.querySelector('.rc-badge')
     if (badge) {
@@ -36,7 +35,7 @@ try {
     }
     if (action && item.url) {
       action.href = item.url
-      action.textContent = `${item.action || '자세히 보기'} ↗`
+      if (!card.dataset.recordId || !action.textContent.trim()) action.textContent = `${item.action || '자세히 보기'} ↗`
     } else if (action && !item.url) {
       action.remove()
     }
