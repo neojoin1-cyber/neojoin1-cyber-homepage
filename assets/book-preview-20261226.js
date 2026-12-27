@@ -65,11 +65,12 @@ function showPreview(trigger, item, pages) {
   updateSound(); header.append(heading, sound, close)
   const stage = element('div', 'book-stage')
   const sheet = element('div', 'book-sheet')
-  const image = element('img', 'book-page'); image.alt = `${title} 미리보기`
+  let image = element('img', 'book-page'); image.alt = `${title} 미리보기`
   const watermark = element('span', 'book-watermark', '공개 견본 · 설탕과소금')
   watermark.setAttribute('aria-hidden', 'true')
   sheet.append(image); stage.append(sheet, watermark)
   const origin = element('p', 'book-original'); origin.setAttribute('aria-live', 'polite')
+  const loading = element('p', 'book-loading'); loading.setAttribute('role', 'status'); loading.hidden = true
   const controls = element('div', 'book-controls')
   const previous = element('button', '', '이전'); previous.type = 'button'
   const counter = element('span', 'book-counter'); counter.setAttribute('aria-live', 'polite')
@@ -82,9 +83,11 @@ function showPreview(trigger, item, pages) {
   const hint = element('p', 'book-hint', '지면의 왼쪽·오른쪽을 누르거나 밀어서 넘길 수 있습니다. 확대 중에는 지면을 이동할 수 있습니다.')
   const store = item.status === '예스24 출시' && item.url?.startsWith('https://www.yes24.com/') ? element('a', 'book-store', 'YES24에서 구매하기') : null
   if (store) { store.href = item.url; store.target = '_blank'; store.rel = 'noopener noreferrer'; store.hidden = true }
-  controls.append(previous, counter, next, zoom); dialog.append(header, stage, origin, groups, controls, hint); if (store) dialog.append(store)
+  controls.append(previous, counter, next, zoom); dialog.append(header, stage, origin, loading, groups, controls, hint); if (store) dialog.append(store)
   document.body.append(dialog)
-  let index = 0, start = null, suppressClickUntil = 0
+  // Keep rapid requests separate from the page that has actually finished loading.
+  let requestedIndex = 0, displayedIndex = -1, generation = 0, closed = false, start = null, suppressClickUntil = 0
+  const imageCache = new Map()
   const playTurnSound = () => {
     if (!soundEnabled || stage.classList.contains('is-zoomed')) return
     try {
@@ -100,19 +103,68 @@ function showPreview(trigger, item, pages) {
       source.connect(filter).connect(gain).connect(audioContext.destination); source.start(now); source.stop(now + duration)
     } catch {}
   }
-  const show = (animate = false, direction = 1) => {
-    image.src = pages[index].src; image.alt = `${title} ${pages[index].label}`; origin.textContent = pages[index].label; counter.textContent = `${index + 1} / ${pages.length}`; previous.disabled = index === 0; next.disabled = index === pages.length - 1
-    highlights.setAttribute('aria-pressed', String(index < 10)); more.setAttribute('aria-pressed', String(index >= 10))
-    if (store) store.hidden = index !== pages.length - 1
-    if (animate) { image.classList.remove('is-turning', 'is-turning-back'); void image.offsetWidth; if (direction < 0) image.classList.add('is-turning-back'); image.classList.add('is-turning'); playTurnSound() }
+  const loadPage = index => {
+    if (imageCache.has(index)) return imageCache.get(index).promise
+    const candidate = new Image()
+    let rejectLoad, settled = false
+    const promise = new Promise((resolve, reject) => {
+      rejectLoad = reject
+      candidate.onload = async () => {
+        try { if (candidate.decode) await candidate.decode() } catch {}
+        if (settled) return
+        settled = true
+        if (candidate.naturalWidth) resolve(candidate); else reject(new Error('Image decoding failed'))
+      }
+      candidate.onerror = () => { if (!settled) { settled = true; reject(new Error('Image loading failed')) } }
+      candidate.src = pages[index].src
+    })
+    promise.catch(() => {})
+    imageCache.set(index, {promise, cancel: () => {
+      if (!settled) { settled = true; candidate.onload = null; candidate.onerror = null; candidate.removeAttribute('src'); rejectLoad(new Error('Image request superseded')) }
+    }})
+    return promise
   }
-  previous.addEventListener('click', () => { if(index > 0) { index--; show(true, -1) } })
-  next.addEventListener('click', () => { if(index < pages.length - 1) { index++; show(true) } })
-  highlights.addEventListener('click', () => { if (index !== 0) { index = 0; show(true, -1) } })
-  more.addEventListener('click', () => { if (index !== 10) { index = 10; show(true) } })
+  const pruneCache = center => {
+    const keep = new Set([center - 1, center, center + 1, displayedIndex])
+    for (const [index, entry] of imageCache) if (!keep.has(index)) { entry.cancel(); imageCache.delete(index) }
+  }
+  const prefetchNeighbors = index => {
+    pruneCache(index)
+    for (const neighbor of [index - 1, index + 1]) if (neighbor >= 0 && neighbor < pages.length) loadPage(neighbor)
+  }
+  const updateControls = () => { previous.disabled = requestedIndex === 0; next.disabled = requestedIndex === pages.length - 1 }
+  const requestPage = async (index, animate = false) => {
+    const request = ++generation
+    requestedIndex = index; updateControls(); pruneCache(index)
+    if (animate) playTurnSound()
+    if (index === displayedIndex) { loading.hidden = true; stage.removeAttribute('aria-busy'); if (store) store.hidden = index !== pages.length - 1; prefetchNeighbors(index); return }
+    loading.textContent = `${index + 1}쪽을 불러오는 중입니다.`; loading.hidden = false; stage.setAttribute('aria-busy', 'true'); if (store) store.hidden = true
+    try {
+      const candidate = await loadPage(index)
+      if (closed || request !== generation) return
+      const direction = index < displayedIndex ? -1 : 1
+      candidate.className = 'book-page'; candidate.alt = `${title} ${pages[index].label}`; sheet.replaceChildren(candidate); image = candidate
+      origin.textContent = pages[index].label; counter.textContent = `${index + 1} / ${pages.length}`
+      displayedIndex = index; loading.hidden = true; stage.removeAttribute('aria-busy')
+      highlights.setAttribute('aria-pressed', String(index < 10)); more.setAttribute('aria-pressed', String(index >= 10))
+      if (store) store.hidden = index !== pages.length - 1
+      if (animate) { image.classList.remove('is-turning', 'is-turning-back'); void image.offsetWidth; if (direction < 0) image.classList.add('is-turning-back'); image.classList.add('is-turning') }
+      prefetchNeighbors(index)
+    } catch {
+      if (closed || request !== generation) return
+      imageCache.delete(index); requestedIndex = Math.max(0, displayedIndex); updateControls(); stage.removeAttribute('aria-busy')
+      loading.textContent = `${index + 1}쪽을 불러오지 못했습니다. 다시 시도해 주세요.`; loading.hidden = false
+      const retry = element('button', '', '재시도'); retry.type = 'button'; retry.addEventListener('click', () => requestPage(index)); loading.append(' ', retry)
+      if (store) store.hidden = displayedIndex !== pages.length - 1
+    }
+  }
+  previous.addEventListener('click', () => { if(requestedIndex > 0) requestPage(requestedIndex - 1, true) })
+  next.addEventListener('click', () => { if(requestedIndex < pages.length - 1) requestPage(requestedIndex + 1, true) })
+  highlights.addEventListener('click', () => { if (requestedIndex !== 0 || displayedIndex !== 0) requestPage(0, true) })
+  more.addEventListener('click', () => { if (requestedIndex !== 10 || displayedIndex !== 10) requestPage(10, true) })
   zoom.addEventListener('click', () => { const active = stage.classList.toggle('is-zoomed'); zoom.textContent = active ? '축소' : '확대'; zoom.setAttribute('aria-pressed', String(active)) })
   close.addEventListener('click', () => dialog.close())
-  dialog.addEventListener('close', () => { if (audioContext) audioContext.close().catch(() => {}); dialog.remove(); trigger.focus() }, {once:true})
+  dialog.addEventListener('close', () => { closed = true; generation++; for (const entry of imageCache.values()) entry.cancel(); imageCache.clear(); if (audioContext) audioContext.close().catch(() => {}); dialog.remove(); trigger.focus() }, {once:true})
   dialog.addEventListener('keydown', event => {
     if (stage.classList.contains('is-zoomed')) return
     if(event.key === 'ArrowLeft') { event.preventDefault(); previous.click() }
@@ -123,7 +175,7 @@ function showPreview(trigger, item, pages) {
     const bounds = stage.getBoundingClientRect()
     if (event.clientX - bounds.left < bounds.width / 2) previous.click(); else next.click()
   })
-  stage.addEventListener('touchstart', event => { start = event.touches.length === 1 ? {x:event.touches[0].clientX, y:event.touches[0].clientY} : null }, {passive:true})
+  stage.addEventListener('touchstart', event => { suppressClickUntil = 0; start = event.touches.length === 1 ? {x:event.touches[0].clientX, y:event.touches[0].clientY} : null }, {passive:true})
   stage.addEventListener('touchend', event => {
     if (!start || stage.classList.contains('is-zoomed')) { start = null; return }
     const dx = event.changedTouches[0].clientX - start.x, dy = event.changedTouches[0].clientY - start.y
@@ -131,5 +183,5 @@ function showPreview(trigger, item, pages) {
     start = null
   }, {passive:true})
   stage.addEventListener('touchcancel', () => { start = null }, {passive:true})
-  show(); dialog.showModal(); close.focus()
+  counter.textContent = `— / ${pages.length}`; updateControls(); dialog.showModal(); requestPage(0); close.focus()
 }
