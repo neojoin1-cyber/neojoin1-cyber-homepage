@@ -85,6 +85,7 @@ function card(item, checkedAt, gallery = {}, priceData = {}) {
   copy.append(make('span', `record-badge${item.status === '출시' || item.status === '예스24 출시' ? '' : ' wait'}`, item.displayStatus || item.status))
   copy.append(make('h3', '', item.name))
   if (item.statusNote) copy.append(make('p', 'record-meta', item.statusNote))
+  if (item.availabilityNote) copy.append(make('p', 'record-meta', item.availabilityNote))
   copy.append(make('p', 'record-meta', `${item.edition} · ${item.seller}`))
   if (priceData.prices?.[item.id]) copy.append(make('p', 'record-meta', `${priceData.prices[item.id]} · 판매처 ${priceData.checkedAt} 확인`))
   if (item.audience) copy.append(make('p', '', item.audience))

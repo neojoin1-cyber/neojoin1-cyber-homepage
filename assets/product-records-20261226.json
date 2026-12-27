@@ -153,6 +153,7 @@
       "name": "스텔라 매치",
       "edition": "Google Play판",
       "status": "출시",
+      "availabilityNote": "앱인토스 정식 출시 · 안드로이드·iOS 토스 앱에서 전체 또는 검색 → 스텔라 매치. 별도 설치 없이 플레이할 수 있습니다.",
       "seller": "Google Play",
       "url": "https://play.google.com/store/apps/details?id=com.bubblenova.star",
       "action": "Google Play에서 보기",
@@ -165,13 +166,14 @@
       "group": "games",
       "name": "스텔라 매치",
       "edition": "앱인토스판",
-      "status": "출시 진행 중",
+      "status": "출시",
+      "availabilityNote": "앱인토스 정식 출시 · 안드로이드·iOS 토스 앱에서 전체 또는 검색 → 스텔라 매치. 별도 설치 없이 플레이할 수 있습니다.",
       "seller": "토스",
       "url": "bubble-nova-star.html",
       "action": "게임 소개 보기",
       "cover": "assets/stella-match-gameplay.webp",
       "audience": "모바일 퍼즐 이용자",
-      "evidence": "12월 26일 심사 접수 인계"
+      "evidence": "앱인토스 공식 콘솔 출시 확인"
     },
     {
       "id": "noli",

@@ -34,6 +34,7 @@ try {
   const copy = make('div')
   copy.append(make('span', 'detail-badge', item.displayStatus || item.status), make('h1', '', item.name), make('p', 'detail-lead', item.audience || `${item.edition}을 살펴보세요.`), make('p', 'detail-meta', `${item.edition} · ${item.seller}`))
   if (item.statusNote) copy.append(make('p', 'detail-meta', item.statusNote))
+  if (item.availabilityNote) copy.append(make('p', 'detail-meta', item.availabilityNote))
   const actions = make('div', 'detail-actions')
   const bookLike = item.group === 'books' || item.id === 'km-932130'
   if (bookLike) {
