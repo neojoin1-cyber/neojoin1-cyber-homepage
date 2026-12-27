@@ -1,0 +1,23 @@
+/* Shared corporate footer — independent of page-specific styles. */
+.lean-footer.brand-footer { background: #0b262d; color: #d5e3e1; }
+.brand-footer .brand-footer-inner { display:grid; grid-template-columns:minmax(250px,1fr) minmax(0,1.85fr); gap:clamp(24px,4vw,54px); padding-top:38px; padding-bottom:34px; align-items:start; }
+.brand-footer .footer-brand { min-width:0; }
+.brand-footer .footer-brand-home { color:#fff; text-decoration:none; display:inline-block; }
+.brand-footer .footer-brand-home strong { display:block; color:#fff; font-size:clamp(21px,2.2vw,26px); line-height:1.35; }
+.brand-footer .footer-slogan { font-size:17px; line-height:1.6; font-weight:700; margin:11px 0 6px; color:#f3dfae; }
+.brand-footer .footer-summary,.brand-footer .footer-context-copy { font-size:14px; line-height:1.7; margin:0 0 12px; color:#d5e3e1; overflow-wrap:anywhere; }
+.brand-footer .footer-business-info { display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; border-top:1px solid #355057; padding-top:12px; font-size:13px; color:#d5e3e1; }
+.brand-footer .footer-business-info span { flex-basis:100%; }
+.brand-footer .footer-business-info a { color:#e8f2ef; overflow-wrap:anywhere; }
+.brand-footer .brand-footer-nav { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+.brand-footer .footer-nav-group { min-width:0; }
+.brand-footer .footer-nav-group h2 { font-family:inherit; font-weight:700; font-size:14px; line-height:1.4; color:#f3dfae; margin:0 0 9px; letter-spacing:0; }
+.brand-footer .footer-nav-group ul { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:2px; }
+.brand-footer .footer-nav-group a { display:block; color:#dfece9; font-size:14px; line-height:1.5; padding:9px 0; overflow-wrap:anywhere; text-decoration:none; }
+.brand-footer .footer-nav-group a:hover,.brand-footer .footer-nav-group a:focus-visible { color:#fff; text-decoration:underline; text-underline-offset:3px; }
+.brand-footer .footer-context-links { grid-column:1/-1; display:flex; flex-wrap:wrap; gap:8px 18px; border-top:1px solid #355057; padding-top:12px; }
+.brand-footer .footer-context-links a { color:#dfece9; text-decoration:underline; text-underline-offset:3px; display:inline-block; padding:8px 0; font-size:14px; }
+.brand-footer a:focus-visible { outline:2px solid #f3dfae; outline-offset:3px; border-radius:3px; }
+@media(max-width:850px) { .brand-footer .brand-footer-inner { grid-template-columns:1fr; gap:25px; padding-top:30px; padding-bottom:30px; } }
+@media(max-width:540px) { .brand-footer .brand-footer-nav { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 16px; } .brand-footer .footer-nav-group:last-child { grid-column:1/-1; } .brand-footer .footer-nav-group:last-child ul { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:16px; } .brand-footer .footer-nav-group a { min-height:44px; } .brand-footer .footer-business-info { gap:6px 14px; } }
+@media(prefers-reduced-motion:reduce) { .brand-footer * { scroll-behavior:auto; } }
