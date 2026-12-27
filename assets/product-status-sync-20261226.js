@@ -16,8 +16,13 @@ try {
     if (card.classList.contains('rc-feature')) continue
     const badge = card.querySelector('.rc-badge')
     if (badge) {
-      badge.textContent = item.status
+      badge.textContent = item.displayStatus || item.status
       badge.className = `rc-badge ${item.status === '출시' || item.status === '예스24 출시' ? 'rc-live' : 'rc-wait'}`
+    }
+    if (item.statusNote) {
+      let note = card.querySelector('.record-status-note')
+      if (!note) { note = document.createElement('p'); note.className = 'rc-small record-status-note'; card.querySelector('h3')?.after(note) }
+      note.textContent = item.statusNote
     }
     let action = card.querySelector('a[data-record-cta]')
     if (!action && item.url) {

@@ -32,7 +32,8 @@ try {
   document.title = `${item.name} | 설탕과소금 상품 상세`
   const hero = make('section', 'detail-hero')
   const copy = make('div')
-  copy.append(make('span', 'detail-badge', item.status), make('h1', '', item.name), make('p', 'detail-lead', item.audience || `${item.edition}을 살펴보세요.`), make('p', 'detail-meta', `${item.edition} · ${item.seller}`))
+  copy.append(make('span', 'detail-badge', item.displayStatus || item.status), make('h1', '', item.name), make('p', 'detail-lead', item.audience || `${item.edition}을 살펴보세요.`), make('p', 'detail-meta', `${item.edition} · ${item.seller}`))
+  if (item.statusNote) copy.append(make('p', 'detail-meta', item.statusNote))
   const actions = make('div', 'detail-actions')
   const bookLike = item.group === 'books' || item.id === 'km-932130'
   if (bookLike) {
@@ -64,7 +65,7 @@ try {
   }
   const info = section('누구에게, 무엇을', item.audience || `${item.name} · ${item.edition}`)
   if (item.id === 'zerohold') info.append(make('p', 'detail-source', '공개 사이트 화면의 주문·점검 수치는 설명을 위한 예시입니다.'))
-  info.append(make('p', 'detail-source', `제공 형태: ${item.edition} · 현재 상태: ${item.status} · 정보 기준일: ${item.checkedAt || data.checkedAt}`))
+  info.append(make('p', 'detail-source', `제공 형태: ${item.edition} · 현재 상태: ${item.displayStatus || item.status}${item.statusNote ? ` · ${item.statusNote}` : ''} · 정보 기준일: ${item.checkedAt || data.checkedAt}`))
   if (priceData.prices?.[item.id]) info.append(make('p', 'detail-meta', `${priceData.prices[item.id]} · 판매처 ${priceData.checkedAt} 확인, 구매 전 최종 가격을 확인하세요.`))
   if (item.id === 'km-932130') {
     info.append(make('p', 'detail-meta', 'PDF 27쪽 · 판매처에서 최종 구성을 확인하세요.'))
@@ -74,8 +75,8 @@ try {
     info.append(contents)
   }
   if (item.group === 'games' && item.status !== '출시') info.append(make('p', 'detail-source', '공개 체험은 등급·심사 및 안전한 공개 조건 확인 후 안내합니다.'))
-  if (item.id === 'last') info.append(make('p', 'detail-source', 'PC판 개발완료 · 출시 준비 중. 기존 플랫폼 심사 및 등급 절차를 기다리고 있으며, 1.3.1과 영어판의 출시 여부는 확정되지 않았습니다. 직접 작성한 고유 사건 143건(7 + 60 + 60 + 16)과 정기 조사 4,800개 조합은 별개의 구성입니다.'))
-  if (item.id === 'pocha') info.append(make('p', 'detail-source', '개발완료 · 출시 준비 중. 플랫폼별 검토와 출시 절차가 남아 있으며 공개 출시는 확정되지 않았습니다. 화면은 개발판의 초기 플레이 장면입니다.'))
+  if (item.id === 'last') info.append(make('p', 'detail-source', 'PC판 개발 완료 · 출시 절차 진행 중. 기존 빌드는 STOVE에 업로드했으며, 등급·심사 절차와 최신 1.3.1 및 영어판의 출시 여부는 별도 확인이 필요합니다. 직접 작성한 고유 사건 143건(7 + 60 + 60 + 16)과 정기 조사 4,800개 조합은 별개의 구성입니다.'))
+  if (item.id === 'pocha') info.append(make('p', 'detail-source', '개발 완료 · 출시 절차 진행 중. 플랫폼별 검토와 실제 환경 확인이 남아 있으며 공개 출시는 확정되지 않았습니다. 화면은 개발판의 초기 플레이 장면입니다.'))
   root.append(info)
   if (bookLike) await renderBookExtras(root, item, retailGallery)
   const media = section(item.group === 'books' ? '책을 살펴보세요' : '실제 화면과 자료')
@@ -87,7 +88,7 @@ try {
   if (item.id === 'ad-factory') gallery.push(...[1,2,3,4].map(n=>({src:`assets/ad-creative-factory-step-0${n}.webp`,caption:`광고 제작 안내 화면 ${n}`})))
   if (item.id === 'miovera') gallery.push(...[1,2,3].map(n=>({src:`assets/miovera-free-page-0${n}.webp`,caption:`동화 공개 예시 ${n}`})))
   if (existingBookGallery[item.id]) gallery.push(...existingBookGallery[item.id].map((src,index) => ({src,caption:`기존 교재 소개 이미지 ${index+1}`})))
-  if (retailGallery[item.id]) gallery.push(...retailGallery[item.id].slice(0, bookLike ? 3 : undefined).map((src,index) => ({src,caption:item.id === 'zerohold' ? '공개 사이트 화면 · 표시된 점검 수치는 예시' : `${item.group === 'books' ? '교재 제작 검토본 발췌' : item.group === 'games' && item.status !== '출시' ? '개발 중인 게임 화면' : '상품 소개 이미지'} ${index+1}`})))
+  if (retailGallery[item.id]) gallery.push(...retailGallery[item.id].slice(0, bookLike ? 3 : undefined).map((src,index) => ({src,caption:item.id === 'zerohold' ? '공개 사이트 화면 · 표시된 점검 수치는 예시' : `${item.group === 'books' ? '교재 제작 검토본 발췌' : item.group === 'games' && item.status !== '출시' ? (item.displayStatus === '개발 완료' ? '개발 완료 게임 화면' : '개발 중인 게임 화면') : '상품 소개 이미지'} ${index+1}`})))
   const moreGrid = make('div', 'detail-gallery')
   gallery.forEach((picture,index) => { const figure = make('figure'); const open = document.createElement('a'); open.href = picture.src; open.target = '_blank'; open.rel = 'noopener noreferrer'; open.append(img(picture.src, `${item.name} ${picture.caption}`)); figure.append(open, make('figcaption','',`${picture.caption} · 눌러 크게 보기`)); (bookLike && index >= 3 ? moreGrid : grid).append(figure) })
   if (grid.children.length) {
