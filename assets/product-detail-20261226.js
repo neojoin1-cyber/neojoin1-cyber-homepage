@@ -29,10 +29,10 @@ try {
   const item = items.find(x => x.id === id)
   if (!item) throw new Error('unknown product')
   root.replaceChildren()
-  document.title = `${item.name} | 설탕과소금 상품 상세`
+  document.title = `${item.cardTitle || item.name} | 설탕과소금 상품 상세`
   const hero = make('section', 'detail-hero')
   const copy = make('div')
-  copy.append(make('span', 'detail-badge', item.displayStatus || item.status), make('h1', '', item.name), make('p', 'detail-lead', item.audience || `${item.edition}을 살펴보세요.`), make('p', 'detail-meta', `${item.edition} · ${item.seller}`))
+  copy.append(make('span', 'detail-badge', item.displayStatus || item.status), make('h1', '', item.cardTitle || item.name), make('p', 'detail-lead', item.audience || `${item.edition}을 살펴보세요.`), make('p', 'detail-meta', `${item.edition} · ${item.seller}`))
   if (item.statusNote) copy.append(make('p', 'detail-meta', item.statusNote))
   if (item.availabilityNote) copy.append(make('p', 'detail-meta', item.availabilityNote))
   const actions = make('div', 'detail-actions')

@@ -63,6 +63,7 @@ function link(url, label) {
 function card(item, checkedAt, gallery = {}, priceData = {}) {
   const article = make('article', 'record-card')
   article.id = `product-${item.id}`
+  if (item.platformLabel) { article.classList.add(item.id === 'stella-toss' ? 'record-platform-toss' : 'record-platform-play'); article.append(make('div', 'record-platform-label', item.platformLabel)) }
   const cover = item.cover || gallery[item.id]?.[0]
   if (cover) {
     const img = make('img', 'record-cover')
@@ -83,7 +84,7 @@ function card(item, checkedAt, gallery = {}, priceData = {}) {
   }
   const copy = make('div', 'record-copy')
   copy.append(make('span', `record-badge${item.status === '출시' || item.status === '예스24 출시' ? '' : ' wait'}`, item.displayStatus || item.status))
-  copy.append(make('h3', '', item.name))
+  copy.append(make('h3', '', item.cardTitle || item.name))
   if (item.statusNote) copy.append(make('p', 'record-meta', item.statusNote))
   if (item.availabilityNote) copy.append(make('p', 'record-meta', item.availabilityNote))
   copy.append(make('p', 'record-meta', `${item.edition} · ${item.seller}`))
@@ -94,7 +95,8 @@ function card(item, checkedAt, gallery = {}, priceData = {}) {
   if (item.group === 'books' && item.status === '개발완료') copy.append(make('p', '', '출판 준비 중입니다. 공개 가능한 내지와 출시 일정은 확인 후 안내합니다.'))
   copy.append(make('p', 'record-verify', `정보 기준일 ${item.checkedAt || checkedAt}`))
   const actions = make('div', 'record-actions')
-  actions.append(link(`product-detail.html?id=${encodeURIComponent(item.id)}`, '상품 상세 보기'))
+  actions.append(link(`product-detail.html?id=${encodeURIComponent(item.id)}`, item.platformLabel ? `${item.edition} 상세 보기` : '상품 상세 보기'))
+  if (item.id === 'stella') actions.append(link(item.url, 'Google Play에서 설치 ↗'))
   copy.append(actions)
   article.append(copy)
   return article
