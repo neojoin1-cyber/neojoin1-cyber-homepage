@@ -57,6 +57,7 @@
       "seller": "출판 준비",
       "cover": "assets/topik-1226f-samples/ko-pdf-0001.webp",
       "audience": "TOPIK II 3·4급 준비 학습자",
+      "availabilityNote": "일반 한국어능력시험 TOPIK II 3·4급 대비 교재이며 고용허가제 EPS-TOPIK 대비 교재는 아닙니다.",
       "evidence": "제품 준비 정보"
     },
     {
@@ -68,6 +69,7 @@
       "seller": "출판 준비",
       "cover": "assets/topik-1226f-samples/en-pdf-0001.webp",
       "audience": "영어로 TOPIK II를 준비하는 학습자",
+      "availabilityNote": "일반 한국어능력시험 TOPIK II 3·4급 대비 교재이며 고용허가제 EPS-TOPIK 대비 교재는 아닙니다.",
       "evidence": "제품 준비 정보"
     },
     {
@@ -79,6 +81,7 @@
       "seller": "출판 준비",
       "cover": "assets/topik-1226f-samples/vi-pdf-0001.webp",
       "audience": "베트남어로 TOPIK II를 준비하는 학습자",
+      "availabilityNote": "일반 한국어능력시험 TOPIK II 3·4급 대비 교재이며 고용허가제 EPS-TOPIK 대비 교재는 아닙니다.",
       "evidence": "제품 준비 정보"
     },
     {
@@ -90,6 +93,7 @@
       "seller": "출판 준비",
       "cover": "assets/topik-1226f-samples/zh-pdf-0001.webp",
       "audience": "중국어로 TOPIK II를 준비하는 학습자",
+      "availabilityNote": "일반 한국어능력시험 TOPIK II 3·4급 대비 교재이며 고용허가제 EPS-TOPIK 대비 교재는 아닙니다.",
       "evidence": "제품 준비 정보"
     },
     {
