@@ -4,7 +4,7 @@ const sections = [
   ['books', '교재', '예스24에 출시한 판본과 개발을 마친 판본을 구분합니다.'],
   ['games', '게임', '스토어별 제공 상태를 각각 표시합니다.'],
   ['apps', '앱·서비스', '학교 서비스와 공개 웹, 개발 중인 작업을 구분합니다.'],
-  ['kmong', '크몽 상품 8종', '공식 판매자 페이지에서 확인한 개별 상품입니다.'],
+  ['kmong', '크몽 상품', '공식 판매자 페이지에서 확인한 개별 상품입니다.'],
   ['gumroad', 'Gumroad 공개 상품', '공개 판매자 목록의 개별 상품과 무료 샘플입니다.'],
 ]
 
@@ -126,7 +126,7 @@ if (document.querySelector('#record-sections')) try {
   for (const [id, title, description] of selectedSections) {
     const section = make('section', 'record-section')
     section.id = id
-    section.append(make('h2', '', title), make('p', '', description))
+    section.append(make('h2', '', id === 'kmong' ? `${title} ${all.filter(item => item.group === id).length}종` : title), make('p', '', description))
     const grid = make('div', 'record-grid')
     all.filter(item => item.group === id).forEach(item => grid.append(card(item, data.checkedAt, gallery, priceData)))
     section.append(grid)

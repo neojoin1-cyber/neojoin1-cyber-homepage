@@ -406,6 +406,20 @@
       "action": "크몽에서 보기",
       "audience": "배당 포트폴리오를 기록하는 이용자",
       "evidence": "공개 판매자 목록과 상세"
+    },
+    {
+      "id": "km-932149",
+      "group": "kmong",
+      "name": "생성형 AI 연수 키트 공공/학교/복지판",
+      "edition": "공공·기업·학교·복지·평생교육 3종 · 총 9파일",
+      "status": "출시",
+      "seller": "크몽",
+      "url": "https://kmong.com/gig/932149",
+      "action": "크몽에서 보기",
+      "audience": "공공·기업, 학교, 복지·평생교육 현장의 생성형 AI 연수를 준비하는 기관",
+      "availabilityNote": "강의 슬라이드·실습지·진행 가이드 각 3종으로 구성됩니다.",
+      "checkedAt": "2026-12-29",
+      "evidence": "크몽 공개 상품 상세"
     }
   ],
   "gumroadDefaults": {

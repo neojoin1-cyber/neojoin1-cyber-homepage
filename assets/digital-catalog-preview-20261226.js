@@ -5,7 +5,7 @@ if (tools && previousApps) {
   root.id = 'record-sections'
   root.dataset.groups = 'kmong,gumroad,apps'
   tools.append(root)
-  await import('./product-records-20261226.js?v=preview-2')
+  await import('./product-records-20261226.js?v=20261229km9')
   if (root.querySelectorAll('.record-card').length) {
     tools.querySelector('.rc-tools')?.remove()
     tools.querySelector('p:has(a[href="catalog-items.html#kmong"])')?.remove()
