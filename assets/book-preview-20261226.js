@@ -82,8 +82,10 @@ function showPreview(trigger, item, pages) {
   if (pages.length > 10) groups.append(highlights, more)
   const hint = element('p', 'book-hint', '지면의 왼쪽·오른쪽을 누르거나 밀어서 넘길 수 있습니다. 확대 중에는 지면을 이동할 수 있습니다.')
   const store = item.status === '예스24 출시' && item.url?.startsWith('https://www.yes24.com/') ? element('a', 'book-store', 'YES24에서 구매하기') : null
+  const kyobo = item.id === 'life-ko' && item.kyoboUrl ? element('a', 'book-store', '교보문고에서 구매하기') : null
+  if (kyobo) { kyobo.href = item.kyoboUrl; kyobo.target = '_blank'; kyobo.rel = 'noopener noreferrer'; kyobo.hidden = true }
   if (store) { store.href = item.url; store.target = '_blank'; store.rel = 'noopener noreferrer'; store.hidden = true }
-  controls.append(previous, counter, next, zoom); dialog.append(header, stage, origin, loading, groups, controls, hint); if (store) dialog.append(store)
+  controls.append(previous, counter, next, zoom); dialog.append(header, stage, origin, loading, groups, controls, hint); if (kyobo) dialog.append(kyobo); if (store) dialog.append(store)
   document.body.append(dialog)
   // Keep rapid requests separate from the page that has actually finished loading.
   let requestedIndex = 0, displayedIndex = -1, generation = 0, closed = false, start = null, suppressClickUntil = 0
@@ -137,8 +139,8 @@ function showPreview(trigger, item, pages) {
     const request = ++generation
     requestedIndex = index; updateControls(); pruneCache(index)
     if (animate) playTurnSound()
-    if (index === displayedIndex) { loading.hidden = true; stage.removeAttribute('aria-busy'); if (store) store.hidden = index !== pages.length - 1; prefetchNeighbors(index); return }
-    loading.textContent = `${index + 1}쪽을 불러오는 중입니다.`; loading.hidden = false; stage.setAttribute('aria-busy', 'true'); if (store) store.hidden = true
+    if (index === displayedIndex) { loading.hidden = true; stage.removeAttribute('aria-busy'); if (kyobo) kyobo.hidden = index !== pages.length - 1; if (store) store.hidden = index !== pages.length - 1; prefetchNeighbors(index); return }
+    loading.textContent = `${index + 1}쪽을 불러오는 중입니다.`; loading.hidden = false; stage.setAttribute('aria-busy', 'true'); if (kyobo) kyobo.hidden = true; if (store) store.hidden = true
     try {
       const candidate = await loadPage(index)
       if (closed || request !== generation) return
@@ -147,7 +149,7 @@ function showPreview(trigger, item, pages) {
       origin.textContent = pages[index].label; counter.textContent = `${index + 1} / ${pages.length}`
       displayedIndex = index; loading.hidden = true; stage.removeAttribute('aria-busy')
       highlights.setAttribute('aria-pressed', String(index < 10)); more.setAttribute('aria-pressed', String(index >= 10))
-      if (store) store.hidden = index !== pages.length - 1
+      if (kyobo) kyobo.hidden = index !== pages.length - 1; if (store) store.hidden = index !== pages.length - 1
       if (animate) { image.classList.remove('is-turning', 'is-turning-back'); void image.offsetWidth; if (direction < 0) image.classList.add('is-turning-back'); image.classList.add('is-turning') }
       prefetchNeighbors(index)
     } catch {
@@ -155,7 +157,7 @@ function showPreview(trigger, item, pages) {
       imageCache.delete(index); requestedIndex = Math.max(0, displayedIndex); updateControls(); stage.removeAttribute('aria-busy')
       loading.textContent = `${index + 1}쪽을 불러오지 못했습니다. 다시 시도해 주세요.`; loading.hidden = false
       const retry = element('button', '', '재시도'); retry.type = 'button'; retry.addEventListener('click', () => requestPage(index)); loading.append(' ', retry)
-      if (store) store.hidden = displayedIndex !== pages.length - 1
+      if (kyobo) kyobo.hidden = displayedIndex !== pages.length - 1; if (store) store.hidden = displayedIndex !== pages.length - 1
     }
   }
   previous.addEventListener('click', () => { if(requestedIndex > 0) requestPage(requestedIndex - 1, true) })

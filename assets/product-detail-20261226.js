@@ -1,5 +1,5 @@
 import { descriptions } from './product-records-20261226.js'
-import { renderBookExtras } from './book-preview-20261226.js?v=20261227rapid1'
+import { renderBookExtras } from './book-preview-20261226.js?v=20261230kyobo'
 import { usageFor, usageIcon } from './product-usage-20261226.js'
 
 const existingBookGallery = {
@@ -46,6 +46,7 @@ try {
   }
   if (!bookLike && (item.cover || retailGallery[item.id]?.length)) actions.append(anchor('#product-media', '실제 자료 보기', true))
   if (item.id === 'noli') actions.append(anchor('https://sugarandsalt.itch.io/noli', '브라우저 무료 체험 · itch.io'))
+  if (item.id === 'life-ko' && item.kyoboUrl) actions.append(anchor(item.kyoboUrl, '교보문고에서 보기'))
   if (item.url) actions.append(anchor(item.url, item.action || '자세히 보기'))
   else actions.append(anchor('mailto:admin@gyo6.kr?subject=상품%20출시%20문의', '출시 문의'))
   actions.append(anchor(`catalog-items.html#${item.group}`, '상품 목록 보기', true))

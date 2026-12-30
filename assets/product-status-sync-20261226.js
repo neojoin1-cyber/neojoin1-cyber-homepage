@@ -25,7 +25,9 @@ try {
     }
     let action = card.querySelector('a[data-record-cta]')
     if (!action && item.url) {
-      action = card.querySelector('a.rc-link')
+      action = item.id === 'life-ko' && item.kyoboUrl
+        ? [...card.querySelectorAll('a.rc-link')].find(link => link.href === item.url)
+        : card.querySelector('a.rc-link')
       if (!action) {
         action = document.createElement('a')
         action.className = 'rc-link'
