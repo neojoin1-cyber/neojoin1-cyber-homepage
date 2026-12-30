@@ -22,7 +22,7 @@
   const MODES = CONFIG.modes || {
     general: {
       label: "설탕과소금 대표",
-      message: "교육 현장의 경험을 학습도구와 디지털 서비스로 만듭니다."
+      message: "교육 현장의 경험과 기술을 바탕으로 교재·게임·디지털 도구를 만듭니다."
     },
     vocational: {
       label: "특성화고 교육지원센터",
